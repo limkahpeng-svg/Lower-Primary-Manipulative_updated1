@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lower Primary Math Manipulatives</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .manipulative-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .manipulative-card:hover {
+            transform: translateY(-2px);
+        }
+        .pulse-pop {
+            animation: popIn 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.82); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .math-grid-bg {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        input[type=range] {
+            accent-color: #4f46e5;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shadow-indigo-200">
+                        ∑
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Lower Primary Math Manipulatives
+                        </h1>
+                        <p class="text-xs text-slate-500 font-medium">Where Skills and Concepts Connect</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Primary Level Selector Pills (P1, P2, and P3) -->
+            <nav id="level-tabs" aria-label="Primary Level Selector" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+                <!-- Populated dynamically via JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Sidebar: Curriculum Topics & Tools for Selected Level -->
+        <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <span id="sidebar-level-badge" class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+                        Primary 1
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">Select Tool</span>
+                </div>
+                <div id="tool-menu" class="space-y-2">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Quick Teacher / Student Tip Card -->
+            <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-5 text-white shadow-md">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-lg">💡</span>
+                    <h3 class="font-bold text-sm uppercase tracking-wider text-indigo-100">CPA Approach</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-indigo-50 leading-relaxed">
+                    <strong>Concrete → Pictorial → Abstract:</strong> Manipulate visual models first, observe patterns, and connect them to mathematical notation.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Right Main Stage: Interactive Manipulative Canvas -->
+        <main class="lg:col-span-8 xl:col-span-9 flex flex-col">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm flex-1 flex flex-col overflow-hidden">
+                <!-- Stage Header -->
+                <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/70">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="stage-level-tag" class="text-xs font-bold text-indigo-600 bg-indigo-100/80 px-2.5 py-0.5 rounded-full">P1</span>
+                            <span id="stage-strand-tag" class="text-xs font-semibold text-slate-500">Whole Numbers</span>
+                        </div>
+                        <h2 id="stage-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                            Ten-Frame & Number Bonds
+                        </h2>
+                    </div>
+
+                    <!-- Global Full Screen & Reset Buttons for Current Tool -->
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <button id="btn-fullscreen-tool" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-xs cursor-pointer">
+                            <span id="fullscreen-icon">⛶</span> <span id="fullscreen-label">Full Screen</span>
+                        </button>
+                        <button id="btn-reset-tool" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <span>↻</span> Reset Workspace
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guided Activity Prompt Banner -->
+                <div class="px-6 py-3 bg-indigo-50/60 border-b border-indigo-100 flex items-start gap-3">
+                    <div class="text-xs sm:text-sm text-slate-700">
+                        <span class="font-bold text-indigo-900 uppercase tracking-wide text-xs block mb-0.5">Try This Activity</span>
+                        <div id="stage-prompt" class="space-y-0.5">Tap slots in the Ten-Frame to build numbers up to 10 and observe the Number Bond parts!</div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Manipulative Workspace Container -->
+                <div id="manipulative-stage" class="p-6 flex-1 math-grid-bg overflow-x-auto">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2">
+            <span id="toast-icon">✨</span>
+            <span id="toast-msg">Updated!</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // HELPER: PROPER STACKED FRACTION FORMATTER
+        // ==========================================
+        function renderStackedFraction(num, den, size = 'md') {
+            const sizes = {
+                xs: { text: 'text-[10px] leading-[1.1]', bar: 'my-[1px] border-t' },
+                sm: { text: 'text-xs leading-[1.1]', bar: 'my-0.5 border-t-[1.5px]' },
+                md: { text: 'text-sm leading-[1.1]', bar: 'my-0.5 border-t-2' },
+                lg: { text: 'text-lg leading-[1.1]', bar: 'my-1 border-t-2' },
+                xl: { text: 'text-xl sm:text-2xl leading-[1.1]', bar: 'my-1 border-t-2' }
+            };
+            const s = sizes[size] || sizes.md;
+            return `<span class="inline-flex flex-col items-center justify-center align-middle font-extrabold ${s.text} px-0.5 select-none"><span class="px-1">${num}</span><span class="w-full border-current ${s.bar}"></span><span class="px-1">${den}</span></span>`;
+        }
+
+        // ==========================================
+        // CURRICULUM DATA & MANIPULATIVE DEFINITIONS (P1, P2 & P3)
+        // ==========================================
+        const CURRICULUM = {
+            P1: {
+                label: "Primary 1",
+                short: "P1",
+                tools: [
+                    {
+                        id: "p1-tenframe",
+                        title: "Ten-Frame & Number Bonds",
+                        strand: "Numbers to 10 & 20",
+                        icon: "🔴",
+                        prompt: "Tap empty or filled slots in the Ten-Frame (or use the + / − buttons) to see how two parts make a whole in the Number Bond."
+                    },
+                    {
+                        id: "p1-placevalue",
+                        title: "Place Value (Tens and Ones)",
+                        strand: "Numbers to 100",
+                        icon: "🔟",
+                        prompt: "Add or remove Tens and Ones discs. Click 'Regroup 10 Discs' whenever the Ones column has 10 or more discs!"
+                    },
+                    {
+                        id: "p1-2dshapes",
+                        title: "2-D Shapes",
+                        strand: "Geometry",
+                        icon: "🔷",
+                        prompt: "Select a 2-D shape and rotate it left or right to explore its straight sides, curved sides, and vertices!"
+                    },
+                    {
+                        id: "p1-patterns",
+                        title: "Repeating Patterns",
+                        strand: "Patterns",
+                        icon: "🔁",
+                        prompt: "Inspect the repeating pattern unit, then tap the correct missing shape to complete the sequence!"
+                    },
+                    {
+                        id: "p1-comparesets",
+                        title: "Comparison of 2 Sets",
+                        strand: "Comparing Numbers",
+                        icon: "⚖️",
+                        prompt: "Add or remove counters in Set A and Set B to compare which set has more or fewer, and by how many!"
+                    },
+                    {
+                        id: "p1-numberline",
+                        title: "Number Line to 20",
+                        strand: "Addition & Subtraction",
+                        icon: "📏",
+                        prompt: "Choose a starting number and jump forward (+) or backward (−) along the number line to model equations."
+                    },
+                    {
+                        id: "p1-money",
+                        title: "Singapore Coins & Notes",
+                        strand: "Money",
+                        icon: "🪙",
+                        prompt: "Tap Singapore coins and notes to count the total amount in cents or dollars.<br>To remove, tap the item in the box."
+                    },
+                    {
+                        id: "p1-time",
+                        title: "Telling Time (Hour & Half Hour)",
+                        strand: "Time",
+                        icon: "🕐",
+                        prompt: "Adjust the clock by 1 hour or 30 minutes to read o'clock and half-past times."
+                    }
+                ]
+            },
+            P2: {
+                label: "Primary 2",
+                short: "P2",
+                tools: [
+                    {
+                        id: "p2-placevalue",
+                        title: "Place Value (Hundreds, Tens and Ones)",
+                        strand: "Numbers to 1000",
+                        icon: "💯",
+                        prompt: "Add or remove Hundreds, Tens, and Ones discs. Click 'Regroup' whenever a column has 10 or more discs!"
+                    },
+                    {
+                        id: "p2-addsub1000",
+                        title: "Addition & Subtraction (Within 1000)",
+                        strand: "Addition & Subtraction",
+                        icon: "➕",
+                        prompt: "Switch between Addition and Subtraction (without regrouping or with regrouping) and step through Ones, Tens, and Hundreds with Place Value Discs!"
+                    },
+                    {
+                        id: "p2-3dshapes",
+                        title: "3-D Shapes",
+                        strand: "Geometry",
+                        icon: "🧊",
+                        prompt: "Select a Cube, Cuboid, Cylinder, Cone, or Sphere and use the directional rotation buttons to inspect its faces, edges, and vertices!"
+                    },
+                    {
+                        id: "p2-time",
+                        title: "Telling Time & Exploring Timeline",
+                        strand: "Time",
+                        icon: "⏰",
+                        prompt: "Switch between Activity 1 (Telling Time to 5 minutes) and Activity 2 (Exploring Timeline with Start/End clocks and duration)!"
+                    },
+                    {
+                        id: "p2-barmodel",
+                        title: "Part-Whole & Comparison Models",
+                        strand: "Addition & Subtraction",
+                        icon: "📊",
+                        prompt: "Adjust the two bars to visualize Part-Whole and Comparison word problems."
+                    },
+                    {
+                        id: "p2-arrays",
+                        title: "Multiplication & Division Arrays",
+                        strand: "Multiplication Tables (2, 3, 4, 5, 10)",
+                        icon: "🟦",
+                        prompt: "Change the number of groups (rows) and items in each group (columns) to explore equal groups."
+                    },
+                    {
+                        id: "p2-fractionwall",
+                        title: "Interactive Fraction Wall",
+                        strand: "Fractions",
+                        icon: "🧱",
+                        prompt: "Tap tiles across rows from 1 whole to twelfths to compare sizes of unit and like fractions!"
+                    }
+                ]
+            },
+            P3: {
+                label: "Primary 3",
+                short: "P3",
+                tools: [
+                    {
+                        id: "p3-fractions",
+                        title: "Exploring Fractions",
+                        strand: "Fractions",
+                        icon: "📊",
+                        prompt: "Switch between Activity 1 (Simplest Form) and Activity 2 (Equivalent Fractions) to explore fraction bars visually!"
+                    },
+                    {
+                        id: "p3-angles",
+                        title: "Exploring Angles",
+                        strand: "Geometry (Angles)",
+                        icon: "📐",
+                        prompt: "Rotate the ray to explore Acute Angles (more than 0° but less than 90°), Right Angles (exactly 90°), and Obtuse Angles (more than 90° but less than 180°)."
+                    },
+                    {
+                        id: "p3-areaperim",
+                        title: "Area & Perimeter Grid",
+                        strand: "Area & Perimeter",
+                        icon: "🟩",
+                        prompt: "Click squares on the 1-cm grid to build shapes and compare their Area (cm²) and Perimeter (cm)."
+                    },
+                    {
+                        id: "p3-longdivision",
+                        title: "Long Division with Prompts",
+                        strand: "Multiplication & Division",
+                        icon: "➗",
+                        prompt: "Enter any dividend (10–999) and divisor (2–9), then step through Divide → Multiply → Subtract → Bring Down!"
+                    },
+                    {
+                        id: "p3-longmult",
+                        title: "Long Multiplication",
+                        strand: "Multiplication & Division",
+                        icon: "✖️",
+                        prompt: "Enter numbers to multiply, toggle Place Value colours or Expanded working, and step through each partial product!"
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // GLOBAL STATE & NAVIGATION CONTROLLER
+        // ==========================================
+        let currentLevel = "P1";
+        let currentToolId = "p1-tenframe";
+        let isFullScreenMode = false;
+
+        const toolState = {
+            // P1
+            tenFrame: [true, true, true, true, true, true, true, false, false, false],
+            p1PvTens: 3,
+            p1PvOnes: 6,
+            p1Selected2D: "triangle",
+            p1Shape2DAngle: 0,
+            patternIndex: 0,
+            patternChoice: null,
+            cmpRedFrame: [true, true, true, true, true, true, true, false, false, false],
+            cmpYellowFrame: [true, true, true, true, false, false, false, false, false, false],
+            nlStart: 5,
+            nlJump: 4,
+            nlOp: "+",
+            moneySelectedItems: [100, 50, 20, 10],
+            p1ClockMins: 540,
+
+            // P2
+            pvHundreds: 2,
+            pvTens: 4,
+            pvOnes: 7,
+            p2AddSubOp: "+",
+            p2AddSubA: 368,
+            p2AddSubB: 257,
+            p2AddSubStep: 0,
+            p2AddSubRegroupedOnes: false,
+            p2AddSubRegroupedTens: false,
+            p2Selected3D: "cube",
+            p2Rot3DX: -20,
+            p2Rot3DY: 30,
+            p2ClockMins: 565,
+            p2TimeSubTab: "clock",
+            p3StartMins: 540,
+            p3DurationMins: 95,
+            bmMode: "part-whole",
+            bmPartA: 14,
+            bmPartB: 8,
+            arrRows: 3,
+            arrCols: 4,
+            p2WallSelected: { "2-0": true, "4-0": true, "4-1": true },
+
+            // P3
+            p3FracNum: 4,
+            p3FracDen: 6,
+            p3FracSubTab: "simplest",
+            p3EqNum: 1,
+            p3EqDen: 2,
+            p3EqMult: 2,
+            p3AngleDeg: 90,
+            gridCells: Array.from({ length: 6 }, (_, r) =>
+                Array.from({ length: 8 }, (_, c) => r >= 1 && r <= 3 && c >= 2 && c <= 5)
+            ),
+            p3DivDividend: 84,
+            p3DivDivisor: 4,
+            p3DivStep: 0,
+            p3MultA: 167,
+            p3MultB: 25,
+            p3MultStep: 3,
+            p3MultShowPV: true,
+            p3MultShowExpand: true
+        };
+
+        function showToast(msg, icon = "✨") {
+            const box = document.getElementById("toast-box");
+            const msgEl = document.getElementById("toast-msg");
+            const iconEl = document.getElementById("toast-icon");
+            if (!box || !msgEl || !iconEl) return;
+            msgEl.textContent = msg;
+            iconEl.textContent = icon;
+            box.classList.remove("opacity-0");
+            box.classList.add("opacity-100");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.remove("opacity-100");
+                box.classList.add("opacity-0");
+            }, 2200);
+        }
+
+        function toggleFullScreen() {
+            isFullScreenMode = !isFullScreenMode;
+            const header = document.querySelector("header");
+            const sidebar = document.querySelector("aside");
+            const mainEl = document.querySelector("main");
+            const wrapper = mainEl ? mainEl.parentElement : null;
+            const iconEl = document.getElementById("fullscreen-icon");
+            const labelEl = document.getElementById("fullscreen-label");
+
+            if (isFullScreenMode) {
+                if (header) header.classList.add("hidden");
+                if (sidebar) sidebar.classList.add("hidden");
+                if (wrapper) {
+                    wrapper.classList.remove("max-w-7xl", "px-4", "sm:px-6", "lg:px-8", "py-6", "grid-cols-1", "lg:grid-cols-12", "gap-6");
+                    wrapper.classList.add("max-w-none", "p-2", "sm:p-4");
+                }
+                if (mainEl) {
+                    mainEl.classList.remove("lg:col-span-8", "xl:col-span-9");
+                    mainEl.classList.add("w-full", "min-h-[calc(100vh-2rem)]");
+                }
+                if (iconEl) iconEl.textContent = "✕";
+                if (labelEl) labelEl.textContent = "Exit Full Screen";
+            } else {
+                if (header) header.classList.remove("hidden");
+                if (sidebar) sidebar.classList.remove("hidden");
+                if (wrapper) {
+                    wrapper.classList.add("max-w-7xl", "px-4", "sm:px-6", "lg:px-8", "py-6", "grid-cols-1", "lg:grid-cols-12", "gap-6");
+                    wrapper.classList.remove("max-w-none", "p-2", "sm:p-4");
+                }
+                if (mainEl) {
+                    mainEl.classList.add("lg:col-span-8", "xl:col-span-9");
+                    mainEl.classList.remove("w-full", "min-h-[calc(100vh-2rem)]");
+                }
+                if (iconEl) iconEl.textContent = "⛶";
+                if (labelEl) labelEl.textContent = "Full Screen";
+            }
+        }
+
+        function renderLevelTabs() {
+            const nav = document.getElementById("level-tabs");
+            if (!nav) return;
+            nav.innerHTML = Object.keys(CURRICULUM).map(lvl => {
+                const active = lvl === currentLevel;
+                return `
+                    <button type="button" onclick="selectLevel('${lvl}')"
+                        class="px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition cursor-pointer ${
+                            active
+                                ? "bg-indigo-600 text-white shadow-sm shadow-indigo-200"
+                                : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                        }">
+                        ${CURRICULUM[lvl].label}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderToolMenu() {
+            const menu = document.getElementById("tool-menu");
+            const badge = document.getElementById("sidebar-level-badge");
+            if (!menu || !badge) return;
+            const levelObj = CURRICULUM[currentLevel];
+            badge.textContent = levelObj.label;
+
+            menu.innerHTML = levelObj.tools.map(t => {
+                const active = t.id === currentToolId;
+                return `
+                    <button type="button" onclick="selectTool('${t.id}')"
+                        class="w-full text-left p-3 rounded-2xl border transition flex items-center gap-3 cursor-pointer ${
+                            active
+                                ? "bg-indigo-50/90 border-indigo-300 shadow-2xs"
+                                : "bg-white hover:bg-slate-50 border-slate-200/80"
+                        }">
+                        <span class="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0 ${
+                            active ? "bg-indigo-600 text-white" : "bg-slate-100"
+                        }">${t.icon}</span>
+                        <div class="min-w-0">
+                            <div class="font-bold text-xs sm:text-sm truncate ${active ? "text-indigo-950" : "text-slate-800"}">${t.title}</div>
+                            <div class="text-[11px] font-medium truncate ${active ? "text-indigo-600" : "text-slate-400"}">${t.strand}</div>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectLevel(lvl) {
+            currentLevel = lvl;
+            currentToolId = CURRICULUM[lvl].tools[0].id;
+            renderLevelTabs();
+            renderToolMenu();
+            renderActiveManipulative();
+        }
+
+        function selectTool(toolId) {
+            currentToolId = toolId;
+            renderToolMenu();
+            renderActiveManipulative();
+        }
+
+        function resetCurrentTool() {
+            switch (currentToolId) {
+                case "p1-tenframe":
+                    toolState.tenFrame = [true, true, true, true, true, true, true, false, false, false];
+                    break;
+                case "p1-placevalue":
+                    toolState.p1PvTens = 3;
+                    toolState.p1PvOnes = 6;
+                    break;
+                case "p1-2dshapes":
+                    toolState.p1Selected2D = "triangle";
+                    toolState.p1Shape2DAngle = 0;
+                    break;
+                case "p1-patterns":
+                    toolState.patternIndex = 0;
+                    toolState.patternChoice = null;
+                    break;
+                case "p1-comparesets":
+                    toolState.cmpRedFrame = [true, true, true, true, true, true, true, false, false, false];
+                    toolState.cmpYellowFrame = [true, true, true, true, false, false, false, false, false, false];
+                    break;
+                case "p1-numberline":
+                    toolState.nlStart = 5;
+                    toolState.nlJump = 4;
+                    toolState.nlOp = "+";
+                    break;
+                case "p1-money":
+                    toolState.moneySelectedItems = [];
+                    break;
+                case "p1-time":
+                    toolState.p1ClockMins = 540;
+                    break;
+                case "p2-placevalue":
+                    toolState.pvHundreds = 2;
+                    toolState.pvTens = 4;
+                    toolState.pvOnes = 7;
+                    break;
+                case "p2-addsub1000":
+                    toolState.p2AddSubOp = "+";
+                    toolState.p2AddSubA = 368;
+                    toolState.p2AddSubB = 257;
+                    toolState.p2AddSubStep = 0;
+                    toolState.p2AddSubRegroupedOnes = false;
+                    toolState.p2AddSubRegroupedTens = false;
+                    break;
+                case "p2-3dshapes":
+                    toolState.p2Selected3D = "cube";
+                    toolState.p2Rot3DX = -20;
+                    toolState.p2Rot3DY = 30;
+                    break;
+                case "p2-time":
+                    toolState.p2ClockMins = 565;
+                    toolState.p3StartMins = 540;
+                    toolState.p3DurationMins = 95;
+                    break;
+                case "p2-barmodel":
+                    toolState.bmMode = "part-whole";
+                    toolState.bmPartA = 14;
+                    toolState.bmPartB = 8;
+                    break;
+                case "p2-arrays":
+                    toolState.arrRows = 3;
+                    toolState.arrCols = 4;
+                    break;
+                case "p2-fractionwall":
+                    toolState.p2WallSelected = {};
+                    break;
+                case "p3-fractions":
+                    toolState.p3FracNum = 4;
+                    toolState.p3FracDen = 6;
+                    toolState.p3EqNum = 1;
+                    toolState.p3EqDen = 2;
+                    toolState.p3EqMult = 2;
+                    break;
+                case "p3-angles":
+                    toolState.p3AngleDeg = 90;
+                    break;
+                case "p3-areaperim":
+                    toolState.gridCells = Array.from({ length: 6 }, () => Array.from({ length: 8 }, () => false));
+                    break;
+                case "p3-longdivision":
+                    toolState.p3DivStep = 0;
+                    break;
+                case "p3-longmult":
+                    toolState.p3MultA = 167;
+                    toolState.p3MultB = 25;
+                    toolState.p3MultStep = 3;
+                    toolState.p3MultShowPV = true;
+                    toolState.p3MultShowExpand = true;
+                    break;
+            }
+            showToast("Workspace reset!", "↻");
+            renderActiveManipulative();
+        }
+
+        function renderActiveManipulative() {
+            const levelObj = CURRICULUM[currentLevel];
+            const toolObj = levelObj.tools.find(t => t.id === currentToolId) || levelObj.tools[0];
+            const levelTag = document.getElementById("stage-level-tag");
+            const strandTag = document.getElementById("stage-strand-tag");
+            const titleEl = document.getElementById("stage-title");
+            const promptEl = document.getElementById("stage-prompt");
+            const stage = document.getElementById("manipulative-stage");
+
+            if (levelTag) levelTag.textContent = levelObj.short;
+            if (strandTag) strandTag.textContent = toolObj.strand;
+            if (titleEl) titleEl.textContent = toolObj.title;
+            if (promptEl) promptEl.innerHTML = toolObj.prompt;
+            if (!stage) return;
+
+            switch (toolObj.id) {
+                case "p1-tenframe": renderTenFrameTool(stage); break;
+                case "p1-placevalue": renderP1PlaceValueTool(stage); break;
+                case "p1-2dshapes": render2DShapesTool(stage); break;
+                case "p1-patterns": renderPatternsTool(stage); break;
+                case "p1-comparesets": renderCompareSetsTool(stage); break;
+                case "p1-numberline": renderNumberLineTool(stage); break;
+                case "p1-money": renderMoneyTool(stage); break;
+                case "p1-time": renderClockTool(stage, "p1"); break;
+
+                case "p2-placevalue": renderPlaceValueTool(stage); break;
+                case "p2-addsub1000": renderP2AddSub1000Tool(stage); break;
+                case "p2-3dshapes": render3DShapesTool(stage); break;
+                case "p2-time": renderP2TimeCombinedTool(stage); break;
+                case "p2-barmodel": renderBarModelTool(stage); break;
+                case "p2-arrays": renderArraysTool(stage); break;
+                case "p2-fractionwall": renderFractionWallTool(stage); break;
+
+                case "p3-fractions": renderP3FractionsTool(stage); break;
+                case "p3-angles": renderRightAngleTool(stage); break;
+                case "p3-areaperim": renderAreaPerimTool(stage); break;
+                case "p3-longdivision": renderLongDivisionTool(stage); break;
+                case "p3-longmult": renderLongMultTool(stage); break;
+            }
+        }
+
+        function initApp() {
+            const btnReset = document.getElementById("btn-reset-tool");
+            const btnFullScreen = document.getElementById("btn-fullscreen-tool");
+            if (btnReset) btnReset.addEventListener("click", resetCurrentTool);
+            if (btnFullScreen) btnFullScreen.addEventListener("click", toggleFullScreen);
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape" && isFullScreenMode) toggleFullScreen();
+            });
+            renderLevelTabs();
+            renderToolMenu();
+            renderActiveManipulative();
+        }
+
+        // ==========================================
+        // 1A. TEN-FRAME & NUMBER BONDS (P1)
+        // ==========================================
+        function toggleTenFrameSlot(idx) {
+            toolState.tenFrame[idx] = !toolState.tenFrame[idx];
+            renderActiveManipulative();
+        }
+        function setTenFrameCount(count) {
+            const clamped = Math.max(0, Math.min(10, count));
+            toolState.tenFrame = Array.from({ length: 10 }, (_, i) => i < clamped);
+            renderActiveManipulative();
+        }
+        function renderTenFrameTool(stage) {
+            const filled = toolState.tenFrame.filter(Boolean).length;
+            const empty = 10 - filled;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="flex flex-col items-center">
+                        <div class="grid grid-cols-5 gap-2.5 p-4 bg-slate-100 rounded-2xl border-2 border-slate-300">
+                            ${toolState.tenFrame.map((hasCounter, idx) => `
+                                <button type="button" onclick="toggleTenFrameSlot(${idx})"
+                                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border-2 border-slate-300 flex items-center justify-center cursor-pointer hover:border-indigo-400 transition">
+                                    ${hasCounter ? `<span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-rose-500 border-2 border-rose-700 shadow-xs pulse-pop"></span>` : ""}
+                                </button>
+                            `).join("")}
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <button type="button" onclick="setTenFrameCount(${filled - 1})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">− 1 Counter</button>
+                            <button type="button" onclick="setTenFrameCount(${filled + 1})" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">+ 1 Counter</button>
+                            <button type="button" onclick="setTenFrameCount(10)" class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-xs cursor-pointer">Fill 10</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center space-y-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Make 10 Number Bond</span>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <svg viewBox="0 0 220 155" class="w-52 h-40">
+                                <line x1="110" y1="36" x2="55" y2="115" stroke="#94a3b8" stroke-width="4"/>
+                                <line x1="110" y1="36" x2="165" y2="115" stroke="#94a3b8" stroke-width="4"/>
+                                <circle cx="110" cy="36" r="24" fill="#4f46e5"/>
+                                <text x="110" y="42" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="16">10</text>
+                                <circle cx="55" cy="115" r="22" fill="#f43f5e"/>
+                                <text x="55" y="121" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="15">${filled}</text>
+                                <circle cx="165" cy="115" r="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+                                <text x="165" y="121" text-anchor="middle" fill="#1e293b" font-weight="800" font-size="15">${empty}</text>
+                            </svg>
+                            <div class="px-3.5 py-2.5 rounded-2xl ${empty === 0 ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'} border text-xs sm:text-sm font-extrabold max-w-[165px] text-center shadow-2xs">
+                                ${empty === 0 ? `You have made ten` : `You need <span class="text-indigo-700 text-base">${empty}</span> more to make 10`}
+                            </div>
+                        </div>
+                        <div class="w-full p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950 text-base sm:text-lg">
+                            ${filled} + ${empty} = 10 &nbsp;|&nbsp; 10 − ${filled} = ${empty}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3A. FRACTION EXPLORER (P3) — SIMPLEST FORM & EQUIVALENT FRACTIONS
+        // ==========================================
+        function setP3FracSubTab(tab) {
+            toolState.p3FracSubTab = tab;
+            renderActiveManipulative();
+        }
+        function updateP3Fraction(field, delta) {
+            if (field === "den") {
+                toolState.p3FracDen = Math.max(2, Math.min(12, toolState.p3FracDen + delta));
+                toolState.p3FracNum = Math.min(toolState.p3FracNum, toolState.p3FracDen);
+            } else {
+                toolState.p3FracNum = Math.max(0, Math.min(toolState.p3FracDen, toolState.p3FracNum + delta));
+            }
+            renderActiveManipulative();
+        }
+        function updateP3EqFraction(field, delta) {
+            if (field === "den") {
+                toolState.p3EqDen = Math.max(2, Math.min(6, toolState.p3EqDen + delta));
+                toolState.p3EqNum = Math.min(toolState.p3EqNum, toolState.p3EqDen - 1);
+            } else if (field === "num") {
+                toolState.p3EqNum = Math.max(1, Math.min(toolState.p3EqDen - 1, toolState.p3EqNum + delta));
+            } else if (field === "mult") {
+                toolState.p3EqMult = Math.max(2, Math.min(6, delta));
+            }
+            renderActiveManipulative();
+        }
+        function setP3EqPreset(num, den, mult) {
+            toolState.p3EqNum = num;
+            toolState.p3EqDen = den;
+            toolState.p3EqMult = mult;
+            renderActiveManipulative();
+        }
+        function renderP3FractionsTool(stage) {
+            const isSimplest = toolState.p3FracSubTab !== "equivalent";
+
+            const tabsHTML = `
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button type="button" onclick="setP3FracSubTab('simplest')"
+                        class="px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                            isSimplest ? "bg-indigo-600 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                        }">
+                        Activity 1: Bar Form & Simplest Form
+                    </button>
+                    <button type="button" onclick="setP3FracSubTab('equivalent')"
+                        class="px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                            !isSimplest ? "bg-indigo-600 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                        }">
+                        Activity 2: Equivalent Fractions
+                    </button>
+                </div>
+            `;
+
+            if (isSimplest) {
+                const num = toolState.p3FracNum;
+                const den = toolState.p3FracDen;
+                const divisor = num === 0 ? den : gcd(num, den);
+                const simpNum = num === 0 ? 0 : num / divisor;
+                const simpDen = num === 0 ? 1 : den / divisor;
+                const canSimplify = num > 0 && divisor > 1;
+
+                stage.innerHTML = `
+                    <div>
+                        ${tabsHTML}
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                            <div class="flex flex-wrap justify-center gap-4">
+                                <div class="flex items-center gap-2.5 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200">
+                                    <span class="font-bold text-xs sm:text-sm text-slate-700">Numerator (Shaded):</span>
+                                    <button type="button" onclick="updateP3Fraction('num', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                                    <span class="font-extrabold text-lg w-6 text-center">${num}</span>
+                                    <button type="button" onclick="updateP3Fraction('num', 1)" class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">+</button>
+                                </div>
+                                <div class="flex items-center gap-2.5 bg-slate-50 px-4 py-2.5 rounded-2xl border border-slate-200">
+                                    <span class="font-bold text-xs sm:text-sm text-slate-700">Denominator (Total Parts):</span>
+                                    <button type="button" onclick="updateP3Fraction('den', -1)" class="w-9 h-9 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                                    <span class="font-extrabold text-lg w-6 text-center">${den}</span>
+                                    <button type="button" onclick="updateP3Fraction('den', 1)" class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">+</button>
+                                </div>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Given Fraction Bar (${num} out of ${den} parts)</span>
+                                    </div>
+                                    <div class="w-full h-14 rounded-2xl overflow-hidden flex border-2 border-slate-800 bg-white shadow-2xs">
+                                        ${Array.from({ length: den }).map((_, i) => `
+                                            <div style="width: ${100 / den}%" class="h-full ${i < num ? 'bg-indigo-600' : 'bg-slate-100'} ${i < den - 1 ? 'border-r-2 border-slate-800' : ''} transition-colors"></div>
+                                        `).join("")}
+                                    </div>
+                                </div>
+
+                                ${canSimplify ? `
+                                    <div class="pt-2 border-t border-slate-200">
+                                        <div class="flex items-center justify-between mb-1.5">
+                                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Simplest Form Bar (Divide top & bottom by ${divisor})</span>
+                                        </div>
+                                        <div class="w-full h-14 rounded-2xl overflow-hidden flex border-2 border-emerald-900 bg-white shadow-2xs">
+                                            ${Array.from({ length: simpDen }).map((_, i) => `
+                                                <div style="width: ${100 / simpDen}%" class="h-full ${i < simpNum ? 'bg-emerald-500' : 'bg-slate-100'} ${i < simpDen - 1 ? 'border-r-2 border-emerald-900' : ''} transition-colors"></div>
+                                            `).join("")}
+                                        </div>
+                                    </div>
+                                ` : ""}
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center gap-4 font-extrabold text-indigo-950">
+                                    <span>Fraction:</span>
+                                    ${renderStackedFraction(num, den, "xl")}
+                                </div>
+                                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center gap-4 font-extrabold text-emerald-950">
+                                    <span>Simplest Form:</span>
+                                    ${num === 0
+                                        ? `<span class="text-2xl font-extrabold">0</span>`
+                                        : simpDen === 1
+                                            ? `<span class="text-2xl font-extrabold">1</span>`
+                                            : renderStackedFraction(simpNum, simpDen, "xl")
+                                    }
+                                    ${!canSimplify && num > 0 ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">Already simplest!</span>` : ""}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Activity 2: Equivalent Fractions
+            const baseNum = toolState.p3EqNum;
+            const baseDen = toolState.p3EqDen;
+            const mult = toolState.p3EqMult;
+            const eqNum = baseNum * mult;
+            const eqDen = baseDen * mult;
+
+            stage.innerHTML = `
+                <div>
+                    ${tabsHTML}
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Quick Presets:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setP3EqPreset(1, 2, 2)" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">1/2 = 2/4</button>
+                                <button type="button" onclick="setP3EqPreset(1, 3, 2)" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">1/3 = 2/6</button>
+                                <button type="button" onclick="setP3EqPreset(2, 3, 3)" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">2/3 = 6/9</button>
+                                <button type="button" onclick="setP3EqPreset(3, 4, 2)" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">3/4 = 6/8</button>
+                                <button type="button" onclick="setP3EqPreset(2, 5, 2)" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">2/5 = 4/10</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
+                                <span class="font-bold text-xs sm:text-sm text-slate-700">Numerator:</span>
+                                <button type="button" onclick="updateP3EqFraction('num', -1)" class="w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                                <span class="font-extrabold text-base w-5 text-center">${baseNum}</span>
+                                <button type="button" onclick="updateP3EqFraction('num', 1)" class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">+</button>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
+                                <span class="font-bold text-xs sm:text-sm text-slate-700">Denominator:</span>
+                                <button type="button" onclick="updateP3EqFraction('den', -1)" class="w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold cursor-pointer">−</button>
+                                <span class="font-extrabold text-base w-5 text-center">${baseDen}</span>
+                                <button type="button" onclick="updateP3EqFraction('den', 1)" class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">+</button>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-amber-50 px-3.5 py-2 rounded-2xl border border-amber-200">
+                                <span class="font-bold text-xs sm:text-sm text-amber-900 mr-1">Split each part into:</span>
+                                ${[2, 3, 4, 5, 6].map(m => `
+                                    <button type="button" onclick="updateP3EqFraction('mult', ${m})"
+                                        class="px-2.5 py-1 rounded-xl font-extrabold text-xs cursor-pointer transition ${
+                                            mult === m ? "bg-amber-500 text-white shadow-2xs" : "bg-white border border-amber-200 text-amber-900 hover:bg-amber-100"
+                                        }">×${m}</button>
+                                `).join("")}
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-5">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 block mb-1.5">
+                                    Base Fraction (${baseNum} out of ${baseDen} equal parts)
+                                </span>
+                                <div class="w-full h-14 rounded-2xl overflow-hidden flex border-2 border-slate-800 bg-white shadow-2xs">
+                                    ${Array.from({ length: baseDen }).map((_, i) => `
+                                        <div style="width: ${100 / baseDen}%" class="h-full ${i < baseNum ? 'bg-indigo-300' : 'bg-white'} ${i < baseDen - 1 ? 'border-r-2 border-slate-800' : ''}"></div>
+                                    `).join("")}
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 block mb-1.5">
+                                    Equivalent Fraction (Each part split into ${mult} → ${eqNum} out of ${eqDen} equal parts)
+                                </span>
+                                <div class="w-full h-14 rounded-2xl overflow-hidden flex border-2 border-emerald-900 bg-white shadow-2xs">
+                                    ${Array.from({ length: eqDen }).map((_, i) => {
+                                        const isGroupBoundary = (i + 1) % mult === 0 && i < eqDen - 1;
+                                        return `<div style="width: ${100 / eqDen}%" class="h-full ${i < eqNum ? 'bg-emerald-300' : 'bg-white'} ${i < eqDen - 1 ? (isGroupBoundary ? 'border-r-2 border-emerald-950' : 'border-r-2 border-dashed border-slate-700') : ''}"></div>`;
+                                    }).join("")}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-wrap items-center justify-center gap-4 font-extrabold text-indigo-950">
+                            ${renderStackedFraction(baseNum, baseDen, "xl")}
+                            <span class="text-xl">=</span>
+                            <div class="flex flex-col items-center text-xs font-extrabold text-amber-700 bg-amber-100 px-3 py-1.5 rounded-xl border border-amber-300">
+                                <span>${baseNum} × ${mult}</span>
+                                <span class="w-full border-t-2 border-amber-700 my-0.5"></span>
+                                <span>${baseDen} × ${mult}</span>
+                            </div>
+                            <span class="text-xl">=</span>
+                            <span class="text-emerald-700">${renderStackedFraction(eqNum, eqDen, "xl")}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1B. PLACE VALUE: TENS AND ONES (P1)
+        // ==========================================
+        function updateP1PlaceValue(col, delta) {
+            if (col === "tens") {
+                toolState.p1PvTens = Math.max(0, Math.min(9, toolState.p1PvTens + delta));
+            } else if (col === "ones") {
+                toolState.p1PvOnes = Math.max(0, Math.min(15, toolState.p1PvOnes + delta));
+            }
+            renderActiveManipulative();
+        }
+        function regroupP1PlaceValue() {
+            if (toolState.p1PvOnes >= 10 && toolState.p1PvTens < 9) {
+                toolState.p1PvOnes -= 10;
+                toolState.p1PvTens += 1;
+                showToast("Regrouped 10 Ones into 1 Ten!", "🔄");
+            }
+            renderActiveManipulative();
+        }
+        function renderP1PlaceValueTool(stage) {
+            const total = toolState.p1PvTens * 10 + toolState.p1PvOnes;
+            const canRegroup = toolState.p1PvOnes >= 10 && toolState.p1PvTens < 9;
+
+            const cols = [
+                { key: "tens", label: "Tens", val: toolState.p1PvTens, discText: "10", bg: "bg-sky-500", border: "border-sky-700" },
+                { key: "ones", label: "Ones", val: toolState.p1PvOnes, discText: "1", bg: "bg-emerald-500", border: "border-emerald-700" }
+            ];
+
+            stage.innerHTML = `
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${cols.map(c => `
+                            <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-extrabold text-base text-slate-800">${c.label}</span>
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${c.val}</span>
+                                </div>
+                                <div class="min-h-[135px] p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap gap-2 content-start">
+                                    ${Array.from({ length: c.val }).map(() => `
+                                        <span class="w-10 h-10 rounded-full ${c.bg} border-2 ${c.border} text-white font-extrabold text-xs flex items-center justify-center shadow-xs pulse-pop">${c.discText}</span>
+                                    `).join("")}
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mt-4">
+                                    <button type="button" onclick="updateP1PlaceValue('${c.key}', -1)" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-sm cursor-pointer">− 1</button>
+                                    <button type="button" onclick="updateP1PlaceValue('${c.key}', 1)" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm cursor-pointer">+ 1</button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    ${canRegroup ? `
+                        <div class="flex justify-center">
+                            <button type="button" onclick="regroupP1PlaceValue()" class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-md cursor-pointer">
+                                🔄 Regroup 10 Ones into 1 Ten
+                            </button>
+                        </div>
+                    ` : ""}
+
+                    <div class="p-5 rounded-3xl bg-indigo-600 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider font-bold text-indigo-200 block">Expanded & Standard Form</span>
+                            <span class="text-xl sm:text-2xl font-extrabold">
+                                ${toolState.p1PvTens * 10} + ${toolState.p1PvOnes} = ${total}
+                            </span>
+                        </div>
+                        <div class="text-xs font-semibold text-indigo-100 bg-indigo-700/70 px-3.5 py-2 rounded-2xl">
+                            ${toolState.p1PvTens} ${toolState.p1PvTens === 1 ? 'Ten' : 'Tens'} and ${toolState.p1PvOnes} ${toolState.p1PvOnes === 1 ? 'One' : 'Ones'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1C. 2-D SHAPES (P1) — ROTATE LEFT OR RIGHT
+        // ==========================================
+        function selectP1Shape2D(id) {
+            toolState.p1Selected2D = id;
+            renderActiveManipulative();
+        }
+        function rotateP1Shape2D(delta) {
+            toolState.p1Shape2DAngle = (toolState.p1Shape2DAngle + delta + 360) % 360;
+            renderActiveManipulative();
+        }
+        function resetP1Shape2DAngle() {
+            toolState.p1Shape2DAngle = 0;
+            renderActiveManipulative();
+        }
+        function render2DShapesTool(stage) {
+            const shapes2D = {
+                rectangle: {
+                    name: "Rectangle",
+                    sides: "4 straight sides (opposite sides equal)",
+                    vertices: "4 vertices",
+                    svg: `<rect x="45" y="70" width="150" height="90" rx="4" fill="#6366f1" stroke="#312e81" stroke-width="3.5"/>`
+                },
+                square: {
+                    name: "Square",
+                    sides: "4 equal straight sides",
+                    vertices: "4 vertices",
+                    svg: `<rect x="65" y="55" width="110" height="110" rx="4" fill="#10b981" stroke="#065f46" stroke-width="3.5"/>`
+                },
+                triangle: {
+                    name: "Triangle",
+                    sides: "3 straight sides",
+                    vertices: "3 vertices",
+                    svg: `<polygon points="120,45 50,170 190,170" fill="#f59e0b" stroke="#78350f" stroke-width="3.5" stroke-linejoin="round"/>`
+                },
+                circle: {
+                    name: "Circle",
+                    sides: "1 curved side (0 straight sides)",
+                    vertices: "0 vertices",
+                    svg: `<circle cx="120" cy="110" r="62" fill="#f43f5e" stroke="#881337" stroke-width="3.5"/>
+                          <line x1="120" y1="48" x2="120" y2="110" stroke="#ffe4e6" stroke-width="3" stroke-dasharray="4 4"/>`
+                },
+                semicircle: {
+                    name: "Semicircle",
+                    sides: "1 straight side and 1 curved side",
+                    vertices: "2 vertices",
+                    svg: `<path d="M 52 135 A 68 68 0 0 1 188 135 Z" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="3.5" stroke-linejoin="round"/>`
+                },
+                quartercircle: {
+                    name: "Quarter Circle",
+                    sides: "2 straight sides and 1 curved side",
+                    vertices: "3 vertices",
+                    svg: `<path d="M 75 160 L 75 55 A 105 105 0 0 1 180 160 Z" fill="#8b5cf6" stroke="#4c1d95" stroke-width="3.5" stroke-linejoin="round"/>`
+                }
+            };
+
+            const s = shapes2D[toolState.p1Selected2D] || shapes2D.triangle;
+            const angle = toolState.p1Shape2DAngle;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap gap-2">
+                        ${Object.keys(shapes2D).map(k => `
+                            <button type="button" onclick="selectP1Shape2D('${k}')"
+                                class="px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                                    toolState.p1Selected2D === k ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                }">${shapes2D[k].name}</button>
+                        `).join("")}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 flex flex-col items-center justify-center space-y-4">
+                            <svg viewBox="0 0 240 220" class="w-48 h-44 sm:w-52 sm:h-48">
+                                <g transform="rotate(${angle} 120 110)">
+                                    ${s.svg}
+                                </g>
+                            </svg>
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <button type="button" onclick="rotateP1Shape2D(-30)" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs sm:text-sm shadow-2xs cursor-pointer">
+                                    ↺ Rotate Left
+                                </button>
+                                <button type="button" onclick="resetP1Shape2DAngle()" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs cursor-pointer">
+                                    0°
+                                </button>
+                                <button type="button" onclick="rotateP1Shape2D(30)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-2xs cursor-pointer">
+                                    Rotate Right ↻
+                                </button>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-2xl font-extrabold text-slate-900">${s.name}</h3>
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Turned ${angle}°</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">
+                                <span class="text-xs font-bold uppercase text-indigo-600 block">Sides</span>
+                                <span class="font-extrabold text-base text-slate-900">${s.sides}</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                <span class="text-xs font-bold uppercase text-emerald-700 block">Vertices</span>
+                                <span class="font-extrabold text-base text-slate-900">${s.vertices}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1D. REPEATING PATTERNS (P1)
+        // ==========================================
+        function nextPatternSet() {
+            toolState.patternIndex = (toolState.patternIndex + 1) % 3;
+            toolState.patternChoice = null;
+            renderActiveManipulative();
+        }
+        function pickPatternChoice(idx) {
+            toolState.patternChoice = idx;
+            renderActiveManipulative();
+        }
+        function renderPatternsTool(stage) {
+            const patterns = [
+                {
+                    rule: "Size & Shape Pattern (ABAB)",
+                    seq: ["🔴", "🟦", "🔴", "🟦", "🔴", "?"],
+                    options: ["🔴", "🟦", "🔺"],
+                    answer: 1
+                },
+                {
+                    rule: "3-Element Repeating Unit (ABCABC)",
+                    seq: ["🟡", "🔺", "🟩", "🟡", "🔺", "?"],
+                    options: ["🟡", "🔺", "🟩"],
+                    answer: 2
+                },
+                {
+                    rule: "Orientation & Shape Pattern (AAB AAB)",
+                    seq: ["⭐", "⭐", "🌙", "⭐", "⭐", "?"],
+                    options: ["🌙", "⭐", "☀️"],
+                    answer: 0
+                }
+            ];
+            const p = patterns[toolState.patternIndex];
+            const isCorrect = toolState.patternChoice === p.answer;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">${p.rule}</span>
+                        <button type="button" onclick="nextPatternSet()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">Next Pattern →</button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 p-5 bg-slate-50 rounded-2xl border border-slate-200">
+                        ${p.seq.map(item => `
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl ${item === '?' ? 'bg-amber-50 border-2 border-dashed border-amber-400 text-amber-600' : 'bg-white border border-slate-200'} flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-2xs">
+                                ${item === '?' && toolState.patternChoice !== null ? p.options[toolState.patternChoice] : item}
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <div class="text-center space-y-3">
+                        <span class="text-xs font-bold uppercase text-slate-400 block">Choose the missing item</span>
+                        <div class="flex justify-center gap-3">
+                            ${p.options.map((opt, idx) => `
+                                <button type="button" onclick="pickPatternChoice(${idx})"
+                                    class="w-16 h-16 rounded-2xl border-2 text-3xl flex items-center justify-center cursor-pointer transition ${
+                                        toolState.patternChoice === idx ? "border-indigo-600 bg-indigo-50 scale-105" : "border-slate-200 bg-white hover:border-slate-300"
+                                    }">${opt}</button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    ${toolState.patternChoice !== null ? `
+                        <div class="p-4 rounded-2xl text-center font-extrabold text-sm ${
+                            isCorrect ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"
+                        }">
+                            ${isCorrect ? "🎉 Correct! That completes the repeating pattern unit." : "Not quite — look closely at the repeating group and try again!"}
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1E. COMPARISON OF 2 SETS (P1)
+        // ==========================================
+        function updateCompareSet(setKey, delta) {
+            const arr = setKey === "red" ? toolState.cmpRedFrame : toolState.cmpYellowFrame;
+            const current = arr.filter(Boolean).length;
+            const next = Math.max(0, Math.min(10, current + delta));
+            const updated = Array.from({ length: 10 }, (_, i) => i < next);
+            if (setKey === "red") toolState.cmpRedFrame = updated;
+            else toolState.cmpYellowFrame = updated;
+            renderActiveManipulative();
+        }
+        function renderCompareSetsTool(stage) {
+            const redCount = toolState.cmpRedFrame.filter(Boolean).length;
+            const yellowCount = toolState.cmpYellowFrame.filter(Boolean).length;
+            const diff = Math.abs(redCount - yellowCount);
+
+            let msgHTML = "Set A and Set B have the same number of counters!";
+            if (redCount > yellowCount) {
+                msgHTML = `Set A has ${diff} more than Set B.<br><span class="text-indigo-700 font-bold">(Set B has ${diff} fewer than Set A.)</span>`;
+            } else if (yellowCount > redCount) {
+                msgHTML = `Set B has ${diff} more than Set A.<br><span class="text-indigo-700 font-bold">(Set A has ${diff} fewer than Set B.)</span>`;
+            }
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="font-extrabold text-sm text-slate-800 w-16">Set A (${redCount})</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${Array.from({ length: 10 }).map((_, i) => `
+                                        <span class="w-7 h-7 rounded-full ${i < redCount ? 'bg-red-600' : 'bg-white border border-slate-300'}"></span>
+                                    `).join("")}
+                                </div>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="updateCompareSet('red', -1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-bold text-xs cursor-pointer">− 1</button>
+                                <button type="button" onclick="updateCompareSet('red', 1)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs cursor-pointer">+ 1</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="font-extrabold text-sm text-slate-800 w-16">Set B (${yellowCount})</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${Array.from({ length: 10 }).map((_, i) => `
+                                        <span class="w-7 h-7 rounded-full ${i < yellowCount ? 'bg-blue-600' : 'bg-white border border-slate-300'}"></span>
+                                    `).join("")}
+                                </div>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="updateCompareSet('yellow', -1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-bold text-xs cursor-pointer">− 1</button>
+                                <button type="button" onclick="updateCompareSet('yellow', 1)" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold text-xs cursor-pointer">+ 1</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950 text-sm sm:text-base leading-relaxed">
+                        ${msgHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1F. NUMBER LINE TO 20 (P1)
+        // ==========================================
+        function updateNumberLine(field, val) {
+            if (field === "start") toolState.nlStart = Math.max(0, Math.min(20, val));
+            if (field === "jump") toolState.nlJump = Math.max(0, Math.min(12, val));
+            if (field === "op") toolState.nlOp = val;
+            renderActiveManipulative();
+        }
+        function renderNumberLineTool(stage) {
+            const rawEnd = toolState.nlOp === "+" ? toolState.nlStart + toolState.nlJump : toolState.nlStart - toolState.nlJump;
+            const endVal = Math.max(0, Math.min(20, rawEnd));
+            const actualJump = Math.abs(endVal - toolState.nlStart);
+
+            const xStart = 35 + toolState.nlStart * 36;
+            const xEnd = 35 + endVal * 36;
+            const xMid = (xStart + xEnd) / 2;
+            const arcHeight = Math.max(25, actualJump * 9);
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-600">Start:</span>
+                            <button type="button" onclick="updateNumberLine('start', ${toolState.nlStart - 1})" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                            <span class="font-extrabold text-base w-6 text-center">${toolState.nlStart}</span>
+                            <button type="button" onclick="updateNumberLine('start', ${toolState.nlStart + 1})" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                        </div>
+
+                        <div class="flex gap-1.5">
+                            <button type="button" onclick="updateNumberLine('op', '+')" class="px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer ${toolState.nlOp === '+' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">+ Count On</button>
+                            <button type="button" onclick="updateNumberLine('op', '-')" class="px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer ${toolState.nlOp === '-' ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}">− Count Back</button>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-600">Steps:</span>
+                            <button type="button" onclick="updateNumberLine('jump', ${toolState.nlJump - 1})" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                            <span class="font-extrabold text-base w-6 text-center">${actualJump}</span>
+                            <button type="button" onclick="updateNumberLine('jump', ${toolState.nlJump + 1})" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pb-2">
+                        <svg viewBox="0 0 790 155" class="w-full min-w-[650px] h-36">
+                            ${actualJump > 0 ? `
+                                <path d="M ${xStart} 105 Q ${xMid} ${105 - arcHeight} ${xEnd} 105" fill="none" stroke="${toolState.nlOp === '+' ? '#4f46e5' : '#e11d48'}" stroke-width="3" stroke-dasharray="5 3"/>
+                                <text x="${xMid}" y="${100 - arcHeight * 0.55}" text-anchor="middle" font-size="13" font-weight="800" fill="${toolState.nlOp === '+' ? '#4f46e5' : '#e11d48'}">${toolState.nlOp}${actualJump}</text>
+                            ` : ""}
+                            <line x1="25" y1="105" x2="765" y2="105" stroke="#334155" stroke-width="3"/>
+                            ${Array.from({ length: 21 }).map((_, i) => {
+                                const x = 35 + i * 36;
+                                const isStart = i === toolState.nlStart;
+                                const isEnd = i === endVal;
+                                return `
+                                    <line x1="${x}" y1="98" x2="${x}" y2="112" stroke="#334155" stroke-width="2.5"/>
+                                    ${isStart ? `<circle cx="${x}" cy="105" r="7" fill="#64748b"/>` : ""}
+                                    ${isEnd ? `<circle cx="${x}" cy="105" r="8" fill="${toolState.nlOp === '+' ? '#4f46e5' : '#e11d48'}"/>` : ""}
+                                    <text x="${x}" y="132" text-anchor="middle" font-size="12" font-weight="${isEnd ? '800' : '600'}" fill="${isEnd ? '#1e1b4b' : '#475569'}">${i}</text>
+                                `;
+                            }).join("")}
+                        </svg>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950 text-lg sm:text-xl">
+                        ${toolState.nlStart} ${toolState.nlOp} ${actualJump} = ${endVal}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1G. SINGAPORE COINS & NOTES (P1)
+        // ==========================================
+        function addSingaporeMoney(cents) {
+            const currentTotal = toolState.moneySelectedItems.reduce((a, b) => a + b, 0);
+            if (currentTotal + cents > 10000) {
+                showToast("Maximum total is $100.00!", "⚠️");
+                return;
+            }
+            toolState.moneySelectedItems.push(cents);
+            renderActiveManipulative();
+        }
+        function removeSingaporeMoneyAt(idx) {
+            toolState.moneySelectedItems.splice(idx, 1);
+            renderActiveManipulative();
+        }
+        function renderMoneyTool(stage) {
+            const coins = [
+                { val: 5, label: "5¢", style: "w-11 h-11 rounded-full bg-amber-300 border-2 border-amber-500 text-amber-950" },
+                { val: 10, label: "10¢", style: "w-12 h-12 rounded-full bg-slate-200 border-2 border-slate-400 text-slate-800" },
+                { val: 20, label: "20¢", style: "w-12 h-12 rounded-full bg-slate-200 border-2 border-slate-400 text-slate-800" },
+                { val: 50, label: "50¢", style: "w-14 h-14 rounded-full bg-slate-200 border-2 border-slate-400 text-slate-800" },
+                { val: 100, label: "$1", style: "w-14 h-14 rounded-full bg-amber-400 border-2 border-amber-600 text-amber-950" }
+            ];
+            const notes = [
+                { val: 200, label: "$2", style: "px-5 py-3 rounded-xl bg-purple-600 border-2 border-purple-800 text-white" },
+                { val: 500, label: "$5", style: "px-5 py-3 rounded-xl bg-emerald-600 border-2 border-emerald-800 text-white" },
+                { val: 1000, label: "$10", style: "px-5 py-3 rounded-xl bg-rose-600 border-2 border-rose-800 text-white" },
+                { val: 5000, label: "$50", style: "px-6 py-3 rounded-xl bg-sky-600 border-2 border-sky-800 text-white" }
+            ];
+
+            const totalCents = toolState.moneySelectedItems.reduce((a, b) => a + b, 0);
+            const dollars = Math.floor(totalCents / 100);
+            const remCents = totalCents % 100;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        ${coins.map(c => `
+                            <button type="button" onclick="addSingaporeMoney(${c.val})" ${totalCents + c.val > 10000 ? "disabled" : ""}
+                                class="${c.style} font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-xs transition ${totalCents + c.val > 10000 ? 'opacity-40 cursor-not-allowed' : 'hover:scale-105 cursor-pointer'}">
+                                ${c.label}
+                            </button>
+                        `).join("")}
+                        ${notes.map(n => `
+                            <button type="button" onclick="addSingaporeMoney(${n.val})" ${totalCents + n.val > 10000 ? "disabled" : ""}
+                                class="${n.style} font-extrabold text-sm flex items-center justify-center shadow-xs transition ${totalCents + n.val > 10000 ? 'opacity-40 cursor-not-allowed' : 'hover:scale-105 cursor-pointer'}">
+                                ${n.label}
+                            </button>
+                        `).join("")}
+                    </div>
+
+                    <div class="min-h-[110px] p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap gap-2.5 items-center justify-center">
+                        ${toolState.moneySelectedItems.length === 0 ? `<span class="text-xs text-slate-400 font-semibold">Tap coins or notes above to add them here!</span>` : ""}
+                        ${toolState.moneySelectedItems.map((val, idx) => {
+                            const label = val >= 100 ? `$${val / 100}` : `${val}¢`;
+                            const isNote = val >= 200;
+                            const bg = val === 200 ? "bg-purple-600 text-white" : val === 500 ? "bg-emerald-600 text-white" : val === 1000 ? "bg-rose-600 text-white" : val === 5000 ? "bg-sky-600 text-white" : val >= 100 || val === 5 ? "bg-amber-300 text-amber-950" : "bg-slate-200 text-slate-900";
+                            return `
+                                <button type="button" onclick="removeSingaporeMoneyAt(${idx})" title="Tap to remove"
+                                    class="${isNote ? 'px-4 py-2 rounded-xl' : 'w-11 h-11 rounded-full'} ${bg} font-extrabold text-xs shadow-2xs hover:opacity-80 cursor-pointer pulse-pop">
+                                    ${label}
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+                        <span class="text-xs font-bold uppercase text-indigo-600 block">Total Amount (Max $100.00)</span>
+                        <span class="text-2xl font-extrabold text-indigo-950">
+                            ${totalCents < 100 ? `${totalCents}¢` : `$${dollars}.${String(remCents).padStart(2, "0")}`}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 1H & 2D. CLOCK & TIMELINE TOOLS (P1 & P2)
+        // ==========================================
+        function adjustClockMins(levelKey, deltaMins) {
+            if (levelKey === "p1") {
+                toolState.p1ClockMins = (toolState.p1ClockMins + deltaMins + 720) % 720;
+            } else {
+                toolState.p2ClockMins = (toolState.p2ClockMins + deltaMins + 720) % 720;
+            }
+            renderActiveManipulative();
+        }
+        function renderAnalogClockSVG(totalMins, sizeClass = "w-56 h-56") {
+            const mins = totalMins % 60;
+            const hrs = Math.floor(totalMins / 60) % 12;
+            const minAngle = mins * 6;
+            const hrAngle = hrs * 30 + mins * 0.5;
+
+            return `
+                <svg viewBox="0 0 220 220" class="${sizeClass}">
+                    <circle cx="110" cy="110" r="98" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+                    ${Array.from({ length: 60 }).map((_, i) => {
+                        const a = (i * 6 * Math.PI) / 180;
+                        const isHour = i % 5 === 0;
+                        const r1 = isHour ? 86 : 90;
+                        const r2 = 94;
+                        return `<line x1="${110 + r1 * Math.sin(a)}" y1="${110 - r1 * Math.cos(a)}" x2="${110 + r2 * Math.sin(a)}" y2="${110 - r2 * Math.cos(a)}" stroke="${isHour ? '#1e293b' : '#94a3b8'}" stroke-width="${isHour ? 3 : 1.5}"/>`;
+                    }).join("")}
+                    ${Array.from({ length: 12 }).map((_, idx) => {
+                        const num = idx === 0 ? 12 : idx;
+                        const a = (idx * 30 * Math.PI) / 180;
+                        return `<text x="${110 + 70 * Math.sin(a)}" y="${115 - 70 * Math.cos(a)}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${num}</text>`;
+                    }).join("")}
+                    <line x1="110" y1="110" x2="${110 + 48 * Math.sin((hrAngle * Math.PI) / 180)}" y2="${110 - 48 * Math.cos((hrAngle * Math.PI) / 180)}" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="110" y1="110" x2="${110 + 76 * Math.sin((minAngle * Math.PI) / 180)}" y2="${110 - 76 * Math.cos((minAngle * Math.PI) / 180)}" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="110" cy="110" r="6" fill="#e11d48"/>
+                </svg>
+            `;
+        }
+        function renderClockTool(stage, levelKey, embedded = false) {
+            const totalMins = levelKey === "p1" ? toolState.p1ClockMins : toolState.p2ClockMins;
+            const hrs = Math.floor(totalMins / 60) % 12 || 12;
+            const mins = totalMins % 60;
+            const nextHr = (hrs % 12) + 1;
+
+            let wordForm = `${hrs} o'clock`;
+            if (mins === 30) wordForm = `Half past ${hrs}`;
+            else if (mins > 0 && mins < 30) wordForm = `${mins} minutes past ${hrs}`;
+            else if (mins > 30) wordForm = `${60 - mins} minutes to ${nextHr}`;
+
+            const inner = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-center gap-8">
+                    ${renderAnalogClockSVG(totalMins, "w-56 h-56 sm:w-64 sm:h-64")}
+                    <div class="space-y-4 text-center md:text-left">
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+                            <span class="text-xs font-bold uppercase text-indigo-600 block">Digital & Word Form</span>
+                            <span class="text-3xl font-extrabold text-slate-900">${hrs}:${String(mins).padStart(2, "0")}</span>
+                            <span class="text-sm font-bold text-indigo-800 block mt-1">${wordForm}</span>
+                        </div>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                            <button type="button" onclick="adjustClockMins('${levelKey}', -60)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">− 1 Hour</button>
+                            <button type="button" onclick="adjustClockMins('${levelKey}', 60)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">+ 1 Hour</button>
+                            <button type="button" onclick="adjustClockMins('${levelKey}', ${levelKey === 'p1' ? -30 : -5})" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">− ${levelKey === 'p1' ? '30 Mins' : '5 Mins'}</button>
+                            <button type="button" onclick="adjustClockMins('${levelKey}', ${levelKey === 'p1' ? 30 : 5})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">+ ${levelKey === 'p1' ? '30 Mins' : '5 Mins'}</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            if (embedded) return inner;
+            stage.innerHTML = inner;
+        }
+
+        function setP2TimeSubTab(tab) {
+            toolState.p2TimeSubTab = tab;
+            renderActiveManipulative();
+        }
+        function renderP2TimeCombinedTool(stage) {
+            const isClock = toolState.p2TimeSubTab === "clock";
+            stage.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setP2TimeSubTab('clock')"
+                            class="px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                                isClock ? "bg-indigo-600 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                            }">
+                            Activity 1: Telling Time (5-Minute Intervals)
+                        </button>
+                        <button type="button" onclick="setP2TimeSubTab('timeline')"
+                            class="px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                                !isClock ? "bg-indigo-600 text-white shadow-xs" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                            }">
+                            Activity 2: Exploring Timeline
+                        </button>
+                    </div>
+                    ${isClock ? renderClockTool(stage, "p2", true) : renderP3TimeTimelineTool(stage, true)}
+                </div>
+            `;
+        }
+
+        function updateP3TimeStart(deltaMins) {
+            toolState.p3StartMins = (toolState.p3StartMins + deltaMins + 1440) % 1440;
+            renderActiveManipulative();
+        }
+        function updateP3TimeDuration(deltaMins) {
+            toolState.p3DurationMins = Math.max(5, Math.min(360, toolState.p3DurationMins + deltaMins));
+            renderActiveManipulative();
+        }
+        function applyP3TimePreset(startMins, durationMins) {
+            toolState.p3StartMins = startMins;
+            toolState.p3DurationMins = durationMins;
+            renderActiveManipulative();
+        }
+        function formatTime12h(totalMins) {
+            const norm = ((totalMins % 1440) + 1440) % 1440;
+            const hr24 = Math.floor(norm / 60);
+            const mins = norm % 60;
+            const suffix = hr24 < 12 ? "a.m." : "p.m.";
+            const hr12 = hr24 % 12 === 0 ? 12 : hr24 % 12;
+            return `${hr12}:${String(mins).padStart(2, "0")} ${suffix}`;
+        }
+        function formatDurationText(durationMins) {
+            const h = Math.floor(durationMins / 60);
+            const m = durationMins % 60;
+            if (h > 0 && m > 0) return `${h} h ${m} min`;
+            if (h > 0) return `${h} h`;
+            return `${m} min`;
+        }
+        function renderSmallClockSVG(totalMins, accentColor = "#4f46e5") {
+            const mins = ((totalMins % 60) + 60) % 60;
+            const hrs = Math.floor((((totalMins % 720) + 720) % 720) / 60);
+            const minAngle = mins * 6;
+            const hrAngle = hrs * 30 + mins * 0.5;
+
+            return `
+                <svg viewBox="0 0 180 180" class="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
+                    <circle cx="90" cy="90" r="80" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+                    ${Array.from({ length: 12 }).map((_, idx) => {
+                        const num = idx === 0 ? 12 : idx;
+                        const a = (idx * 30 * Math.PI) / 180;
+                        return `
+                            <line x1="${90 + 70 * Math.sin(a)}" y1="${90 - 70 * Math.cos(a)}" x2="${90 + 77 * Math.sin(a)}" y2="${90 - 77 * Math.cos(a)}" stroke="#1e293b" stroke-width="2.5"/>
+                            <text x="${90 + 57 * Math.sin(a)}" y="${94 - 57 * Math.cos(a)}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${num}</text>
+                        `;
+                    }).join("")}
+                    <line x1="90" y1="90" x2="${90 + 38 * Math.sin((hrAngle * Math.PI) / 180)}" y2="${90 - 38 * Math.cos((hrAngle * Math.PI) / 180)}" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="90" y1="90" x2="${90 + 62 * Math.sin((minAngle * Math.PI) / 180)}" y2="${90 - 62 * Math.cos((minAngle * Math.PI) / 180)}" stroke="${accentColor}" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="90" cy="90" r="4.5" fill="#e11d48"/>
+                </svg>
+            `;
+        }
+        function renderP3TimeTimelineTool(stage, embedded = false) {
+            const startMins = toolState.p3StartMins;
+            const durMins = toolState.p3DurationMins;
+            const endMins = (startMins + durMins) % 1440;
+
+            const startText = formatTime12h(startMins);
+            const endText = formatTime12h(endMins);
+            const durText = formatDurationText(durMins);
+
+            const durH = Math.floor(durMins / 60);
+            const durM = durMins % 60;
+            const hasSplitJump = durH > 0 && durM > 0;
+            const midMins = (startMins + durH * 60) % 1440;
+            const midText = formatTime12h(midMins);
+
+            const inner = `
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Sample Activities:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyP3TimePreset(615, 30)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">Recess (30 min)</button>
+                            <button type="button" onclick="applyP3TimePreset(840, 95)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">CCA (1 h 35 min)</button>
+                            <button type="button" onclick="applyP3TimePreset(1155, 135)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">Movie (2 h 15 min)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-2xl bg-indigo-50/60 border border-indigo-200 flex items-center justify-center gap-3">
+                            ${renderSmallClockSVG(startMins, "#4f46e5")}
+                            <div class="flex flex-col items-center space-y-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">Start Time</span>
+                                <span class="text-lg sm:text-xl font-extrabold text-slate-900">${startText}</span>
+                                <div class="flex flex-wrap justify-center gap-1">
+                                    <button type="button" onclick="updateP3TimeStart(-60)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-[11px] cursor-pointer">−1 h</button>
+                                    <button type="button" onclick="updateP3TimeStart(-5)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-[11px] cursor-pointer">−5 min</button>
+                                    <button type="button" onclick="updateP3TimeStart(5)" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] cursor-pointer">+5 min</button>
+                                    <button type="button" onclick="updateP3TimeStart(60)" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] cursor-pointer">+1 h</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 flex items-center justify-center gap-3">
+                            ${renderSmallClockSVG(endMins, "#059669")}
+                            <div class="flex flex-col items-center space-y-1.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">End Time</span>
+                                <span class="text-lg sm:text-xl font-extrabold text-slate-900">${endText}</span>
+                                <div class="flex flex-wrap justify-center gap-1">
+                                    <button type="button" onclick="updateP3TimeDuration(-60)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-[11px] cursor-pointer">−1 h</button>
+                                    <button type="button" onclick="updateP3TimeDuration(-5)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 font-bold text-[11px] cursor-pointer">−5 min</button>
+                                    <button type="button" onclick="updateP3TimeDuration(5)" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] cursor-pointer">+5 min</button>
+                                    <button type="button" onclick="updateP3TimeDuration(60)" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] cursor-pointer">+1 h</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Timeline Model</span>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Duration: ${durText}</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <svg viewBox="0 0 680 120" class="w-full min-w-[520px] h-24 sm:h-28">
+                                ${hasSplitJump ? `
+                                    <path d="M 95 72 Q 230 14 365 72" fill="none" stroke="#4f46e5" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <rect x="195" y="14" width="70" height="22" rx="8" fill="#eef2ff" stroke="#818cf8" stroke-width="1.5"/>
+                                    <text x="230" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">+${durH} h</text>
+
+                                    <path d="M 365 72 Q 475 24 585 72" fill="none" stroke="#059669" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <rect x="435" y="20" width="80" height="22" rx="8" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+                                    <text x="475" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">+${durM} min</text>
+                                ` : `
+                                    <path d="M 95 72 Q 340 8 585 72" fill="none" stroke="#d97706" stroke-width="3" stroke-dasharray="6 4"/>
+                                    <rect x="285" y="14" width="110" height="24" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                                    <text x="340" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Duration: ${durText}</text>
+                                `}
+
+                                <line x1="45" y1="72" x2="635" y2="72" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+                                <polygon points="635,72 625,67 625,77" fill="#334155"/>
+
+                                <line x1="95" y1="62" x2="95" y2="82" stroke="#4f46e5" stroke-width="3.5"/>
+                                <circle cx="95" cy="72" r="6" fill="#4f46e5"/>
+                                <text x="95" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#1e1b4b">${startText}</text>
+                                <text x="95" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#6366f1">START</text>
+
+                                ${hasSplitJump ? `
+                                    <line x1="365" y1="64" x2="365" y2="80" stroke="#64748b" stroke-width="2.5"/>
+                                    <circle cx="365" cy="72" r="4.5" fill="#64748b"/>
+                                    <text x="365" y="99" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${midText}</text>
+                                ` : ""}
+
+                                <line x1="585" y1="62" x2="585" y2="82" stroke="#059669" stroke-width="3.5"/>
+                                <circle cx="585" cy="72" r="6" fill="#059669"/>
+                                <text x="585" y="99" text-anchor="middle" font-size="12" font-weight="800" fill="#064e3b">${endText}</text>
+                                <text x="585" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#059669">END</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-2.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950 text-xs sm:text-sm">
+                        Start Time (${startText}) + Duration (${durText}) = End Time (${endText})
+                    </div>
+                </div>
+            `;
+            if (embedded) return inner;
+            stage.innerHTML = inner;
+        }
+
+        // ==========================================
+        // 2A. PLACE VALUE: HUNDREDS, TENS, ONES (P2)
+        // ==========================================
+        function updatePlaceValue(col, delta) {
+            if (col === "hundreds") toolState.pvHundreds = Math.max(0, Math.min(9, toolState.pvHundreds + delta));
+            if (col === "tens") toolState.pvTens = Math.max(0, Math.min(15, toolState.pvTens + delta));
+            if (col === "ones") toolState.pvOnes = Math.max(0, Math.min(15, toolState.pvOnes + delta));
+            renderActiveManipulative();
+        }
+        function regroupPlaceValue(fromCol) {
+            if (fromCol === "ones" && toolState.pvOnes >= 10) {
+                toolState.pvOnes -= 10;
+                toolState.pvTens += 1;
+                showToast("Regrouped 10 Ones into 1 Ten!", "🔄");
+            } else if (fromCol === "tens" && toolState.pvTens >= 10 && toolState.pvHundreds < 9) {
+                toolState.pvTens -= 10;
+                toolState.pvHundreds += 1;
+                showToast("Regrouped 10 Tens into 1 Hundred!", "🔄");
+            }
+            renderActiveManipulative();
+        }
+        function renderPlaceValueTool(stage) {
+            const total = toolState.pvHundreds * 100 + toolState.pvTens * 10 + toolState.pvOnes;
+            const cols = [
+                { key: "hundreds", label: "Hundreds", val: toolState.pvHundreds, disc: "100", bg: "bg-violet-600", border: "border-violet-800" },
+                { key: "tens", label: "Tens", val: toolState.pvTens, disc: "10", bg: "bg-sky-500", border: "border-sky-700" },
+                { key: "ones", label: "Ones", val: toolState.pvOnes, disc: "1", bg: "bg-emerald-500", border: "border-emerald-700" }
+            ];
+
+            stage.innerHTML = `
+                <div class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${cols.map(c => `
+                            <div class="bg-white rounded-3xl border border-slate-200 p-4 shadow-xs flex flex-col justify-between">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-extrabold text-sm text-slate-800">${c.label}</span>
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${c.val}</span>
+                                </div>
+                                <div class="min-h-[125px] p-3 rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap gap-1.5 content-start">
+                                    ${Array.from({ length: c.val }).map(() => `
+                                        <span class="w-9 h-9 rounded-full ${c.bg} border-2 ${c.border} text-white font-extrabold text-[11px] flex items-center justify-center shadow-2xs pulse-pop">${c.disc}</span>
+                                    `).join("")}
+                                </div>
+                                ${c.key === "ones" && toolState.pvOnes >= 10 ? `
+                                    <button type="button" onclick="regroupPlaceValue('ones')" class="mt-2 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-xs cursor-pointer">🔄 Regroup 10 Ones</button>
+                                ` : ""}
+                                ${c.key === "tens" && toolState.pvTens >= 10 && toolState.pvHundreds < 9 ? `
+                                    <button type="button" onclick="regroupPlaceValue('tens')" class="mt-2 py-1.5 rounded-xl bg-amber-500 text-white font-bold text-xs cursor-pointer">🔄 Regroup 10 Tens</button>
+                                ` : ""}
+                                <div class="grid grid-cols-2 gap-2 mt-3">
+                                    <button type="button" onclick="updatePlaceValue('${c.key}', -1)" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs cursor-pointer">− 1</button>
+                                    <button type="button" onclick="updatePlaceValue('${c.key}', 1)" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">+ 1</button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <div class="p-5 rounded-3xl bg-indigo-600 text-white shadow-md">
+                        <span class="text-xs uppercase tracking-wider font-bold text-indigo-200 block">Expanded & Standard Form</span>
+                        <span class="text-xl sm:text-2xl font-extrabold">${toolState.pvHundreds * 100} + ${toolState.pvTens * 10} + ${toolState.pvOnes} = ${total}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2B. ADDITION & SUBTRACTION WITHIN 1000 (P2)
+        // ==========================================
+        function setP2AddSubPreset(op, a, b) {
+            toolState.p2AddSubOp = op;
+            toolState.p2AddSubA = a;
+            toolState.p2AddSubB = b;
+            toolState.p2AddSubStep = 0;
+            toolState.p2AddSubRegroupedOnes = false;
+            toolState.p2AddSubRegroupedTens = false;
+            renderActiveManipulative();
+        }
+
+        function adjustP2AddSubNum(which, delta) {
+            let a = toolState.p2AddSubA;
+            let b = toolState.p2AddSubB;
+            if (which === "a") a = Math.max(100, Math.min(999, a + delta));
+            if (which === "b") b = Math.max(11, Math.min(899, b + delta));
+            if (toolState.p2AddSubOp === "+" && a + b > 999) {
+                if (which === "a") a = 999 - b;
+                else b = 999 - a;
+            }
+            if (toolState.p2AddSubOp === "-" && a < b) {
+                if (which === "a") a = b;
+                else b = a;
+            }
+            toolState.p2AddSubA = a;
+            toolState.p2AddSubB = b;
+            toolState.p2AddSubStep = 0;
+            toolState.p2AddSubRegroupedOnes = false;
+            toolState.p2AddSubRegroupedTens = false;
+            renderActiveManipulative();
+        }
+
+        function stepP2AddSub(delta) {
+            const nextStep = Math.max(0, Math.min(3, toolState.p2AddSubStep + delta));
+            toolState.p2AddSubStep = nextStep;
+            toolState.p2AddSubRegroupedOnes = nextStep >= 1;
+            toolState.p2AddSubRegroupedTens = nextStep >= 2;
+            renderActiveManipulative();
+        }
+
+        function renderP2AddSub1000Tool(stage) {
+            const op = toolState.p2AddSubOp;
+            const a = toolState.p2AddSubA;
+            const b = toolState.p2AddSubB;
+            const step = toolState.p2AddSubStep;
+
+            const h1 = Math.floor(a / 100), t1 = Math.floor((a % 100) / 10), o1 = a % 10;
+            const h2 = Math.floor(b / 100), t2 = Math.floor((b % 100) / 10), o2 = b % 10;
+
+            let needsOnesRegroup = false;
+            let needsTensRegroup = false;
+            let ansH = 0, ansT = 0, ansO = 0;
+            let topH = h1, topT = t1, topO = o1;
+            let carryT = 0, carryH = 0;
+
+            if (op === "+") {
+                needsOnesRegroup = (o1 + o2) >= 10;
+                carryT = needsOnesRegroup ? 1 : 0;
+                ansO = (o1 + o2) % 10;
+
+                needsTensRegroup = (t1 + t2 + carryT) >= 10;
+                carryH = needsTensRegroup ? 1 : 0;
+                ansT = (t1 + t2 + carryT) % 10;
+
+                ansH = h1 + h2 + carryH;
+            } else {
+                needsOnesRegroup = o1 < o2;
+                if (needsOnesRegroup && step >= 1) {
+                    topO = o1 + 10;
+                    topT = t1 - 1;
+                }
+                ansO = (needsOnesRegroup ? o1 + 10 : o1) - o2;
+
+                const effT1 = needsOnesRegroup ? t1 - 1 : t1;
+                needsTensRegroup = effT1 < t2;
+                if (needsTensRegroup && step >= 2) {
+                    topT = effT1 + 10;
+                    topH = h1 - 1;
+                }
+                ansT = (needsTensRegroup ? effT1 + 10 : effT1) - t2;
+
+                const effH1 = needsTensRegroup ? h1 - 1 : h1;
+                ansH = effH1 - h2;
+            }
+
+            const hasAnyRegroup = needsOnesRegroup || needsTensRegroup;
+            const finalAns = op === "+" ? a + b : a - b;
+
+            const stepDescriptions = [
+                `Ready! Line up Hundreds, Tens, and Ones vertically. Start with the Ones column.`,
+                op === "+"
+                    ? (needsOnesRegroup
+                        ? `Step 1 (Ones): ${o1} + ${o2} = ${o1 + o2}. Regroup 10 Ones into 1 Ten! Write ${ansO} in Ones and carry 1 Ten.`
+                        : `Step 1 (Ones): ${o1} + ${o2} = ${ansO} (no regrouping needed).`)
+                    : (needsOnesRegroup
+                        ? `Step 1 (Ones): Cannot take ${o2} from ${o1}. Regroup 1 Ten into 10 Ones → ${o1 + 10} − ${o2} = ${ansO}.`
+                        : `Step 1 (Ones): ${o1} − ${o2} = ${ansO} (no regrouping needed).`),
+                op === "+"
+                    ? (needsTensRegroup
+                        ? `Step 2 (Tens): ${t1} + ${t2}${carryT ? ' + 1' : ''} = ${t1 + t2 + carryT}. Regroup 10 Tens into 1 Hundred! Write ${ansT} in Tens and carry 1 Hundred.`
+                        : `Step 2 (Tens): ${t1} + ${t2}${carryT ? ' + 1' : ''} = ${ansT} (no regrouping needed).`)
+                    : (needsTensRegroup
+                        ? `Step 2 (Tens): Regroup 1 Hundred into 10 Tens → ${topT} − ${t2} = ${ansT}.`
+                        : `Step 2 (Tens): ${topT} − ${t2} = ${ansT} (no regrouping needed).`),
+                op === "+"
+                    ? `Step 3 (Hundreds): ${h1} + ${h2}${carryH ? ' + 1' : ''} = ${ansH}. Complete answer: ${a} + ${b} = ${finalAns}!`
+                    : `Step 3 (Hundreds): ${topH} − ${h2} = ${ansH}. Complete answer: ${a} − ${b} = ${finalAns}!`
+            ];
+
+            const pvCols = [
+                {
+                    label: "Hundreds (100)",
+                    topCount: step >= 2 && op === "-" ? topH : h1,
+                    botCount: h2,
+                    carry: op === "+" && step >= 2 ? carryH : 0,
+                    bg: "bg-violet-600",
+                    border: "border-violet-800",
+                    disc: "100",
+                    done: step >= 3,
+                    showBox10: op === "+" && step >= 3 && (h1 + h2 + carryH) >= 10
+                },
+                {
+                    label: "Tens (10)",
+                    topCount: step >= 1 && op === "-" ? topT : t1,
+                    botCount: t2,
+                    carry: op === "+" && step >= 1 ? carryT : 0,
+                    bg: "bg-sky-500",
+                    border: "border-sky-700",
+                    disc: "10",
+                    done: step >= 2,
+                    showBox10: op === "+" && step >= 2 && needsTensRegroup
+                },
+                {
+                    label: "Ones (1)",
+                    topCount: step >= 1 && op === "-" ? topO : o1,
+                    botCount: o2,
+                    carry: 0,
+                    bg: "bg-emerald-500",
+                    border: "border-emerald-700",
+                    disc: "1",
+                    done: step >= 1,
+                    showBox10: op === "+" && step >= 1 && needsOnesRegroup
+                }
+            ];
+
+            stage.innerHTML = `
+                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="setP2AddSubPreset('+', 243, 135)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${op === '+' && !hasAnyRegroup ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                                + Without Regrouping
+                            </button>
+                            <button type="button" onclick="setP2AddSubPreset('+', 368, 257)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${op === '+' && hasAnyRegroup ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                                + With Regrouping
+                            </button>
+                            <button type="button" onclick="setP2AddSubPreset('-', 486, 152)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${op === '-' && !hasAnyRegroup ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                                − Without Regrouping
+                            </button>
+                            <button type="button" onclick="setP2AddSubPreset('-', 523, 168)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${op === '-' && hasAnyRegroup ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                                − With Regrouping
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-4">
+                        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-600 mr-1">1st Number:</span>
+                            <button type="button" onclick="adjustP2AddSubNum('a', -100)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−100</button>
+                            <button type="button" onclick="adjustP2AddSubNum('a', -10)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−10</button>
+                            <button type="button" onclick="adjustP2AddSubNum('a', -1)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−1</button>
+                            <span class="font-extrabold text-base px-2 text-indigo-950">${a}</span>
+                            <button type="button" onclick="adjustP2AddSubNum('a', 1)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+1</button>
+                            <button type="button" onclick="adjustP2AddSubNum('a', 10)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+10</button>
+                            <button type="button" onclick="adjustP2AddSubNum('a', 100)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+100</button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-2 rounded-2xl border border-slate-200">
+                            <span class="text-xs font-bold text-slate-600 mr-1">2nd Number:</span>
+                            <button type="button" onclick="adjustP2AddSubNum('b', -100)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−100</button>
+                            <button type="button" onclick="adjustP2AddSubNum('b', -10)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−10</button>
+                            <button type="button" onclick="adjustP2AddSubNum('b', -1)" class="px-2 py-1 rounded-lg bg-white border text-[11px] font-bold cursor-pointer">−1</button>
+                            <span class="font-extrabold text-base px-2 text-indigo-950">${b}</span>
+                            <button type="button" onclick="adjustP2AddSubNum('b', 1)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+1</button>
+                            <button type="button" onclick="adjustP2AddSubNum('b', 10)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+10</button>
+                            <button type="button" onclick="adjustP2AddSubNum('b', 100)" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold cursor-pointer">+100</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                        <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center justify-between space-y-4">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Vertical Working</span>
+                            <table class="font-mono text-2xl sm:text-3xl font-extrabold text-center border-collapse">
+                                <tr class="text-xs font-sans text-slate-400">
+                                    <td class="w-8"></td>
+                                    <td class="w-12 pb-1">H</td>
+                                    <td class="w-12 pb-1">T</td>
+                                    <td class="w-12 pb-1">O</td>
+                                </tr>
+                                <tr class="text-sm text-amber-600 h-7">
+                                    <td></td>
+                                    <td>${op === '+' && step >= 2 && carryH ? '1' : op === '-' && step >= 2 && needsTensRegroup ? topH : ''}</td>
+                                    <td>${op === '+' && step >= 1 && carryT ? '1' : op === '-' && step >= 1 && (needsOnesRegroup || needsTensRegroup) ? topT : ''}</td>
+                                    <td>${op === '-' && step >= 1 && needsOnesRegroup ? topO : ''}</td>
+                                </tr>
+                                <tr class="text-slate-900">
+                                    <td></td>
+                                    <td class="${op === '-' && step >= 2 && needsTensRegroup ? 'line-through text-slate-400 text-xl' : ''}">${h1}</td>
+                                    <td class="${op === '-' && step >= 1 && (needsOnesRegroup || (step >= 2 && needsTensRegroup)) ? 'line-through text-slate-400 text-xl' : ''}">${t1}</td>
+                                    <td class="${op === '-' && step >= 1 && needsOnesRegroup ? 'line-through text-slate-400 text-xl' : ''}">${o1}</td>
+                                </tr>
+                                <tr class="text-slate-900 border-b-4 border-slate-800">
+                                    <td class="pr-2 text-indigo-600">${op}</td>
+                                    <td class="pb-1.5">${h2}</td>
+                                    <td class="pb-1.5">${t2}</td>
+                                    <td class="pb-1.5">${o2}</td>
+                                </tr>
+                                <tr class="text-indigo-700">
+                                    <td></td>
+                                    <td class="pt-2">${step >= 3 ? ansH : '?'}</td>
+                                    <td class="pt-2">${step >= 2 ? ansT : '?'}</td>
+                                    <td class="pt-2">${step >= 1 ? ansO : '?'}</td>
+                                </tr>
+                            </table>
+
+                            <div class="flex flex-wrap justify-center gap-2 pt-1">
+                                <button type="button" onclick="stepP2AddSub(-1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs cursor-pointer">← Prev Step</button>
+                                <button type="button" onclick="stepP2AddSub(1)" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">Next Step →</button>
+                                <button type="button" onclick="stepP2AddSub(3)" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">Solve All</button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 grid grid-cols-3 gap-2.5">
+                            ${pvCols.map(c => {
+                                const topNeeded = c.showBox10 ? Math.min(c.topCount, 10) : 0;
+                                const botNeeded = c.showBox10 ? Math.max(0, 10 - topNeeded) : 0;
+                                return `
+                                <div class="p-3 rounded-2xl border ${c.done ? 'bg-indigo-50/40 border-indigo-200' : 'bg-slate-50 border-slate-200'} flex flex-col justify-between">
+                                    <div class="text-center border-b border-slate-200 pb-1.5 mb-2">
+                                        <span class="text-[11px] font-extrabold text-slate-700 block">${c.label}</span>
+                                        ${c.carry > 0 ? `<span class="text-[10px] font-extrabold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded-full">+1 Regrouped</span>` : ""}
+                                    </div>
+                                    <div class="space-y-2 flex-1 ${c.showBox10 ? 'p-1.5 rounded-xl border-2 border-dotted border-slate-900' : ''}">
+                                        <div class="min-h-[54px] p-1.5 rounded-xl bg-white border border-slate-200 flex flex-wrap gap-1 content-start">
+                                            ${Array.from({ length: Math.max(0, c.topCount) }).map((_, idx) => {
+                                                const crossed = op === "-" && c.done && idx >= (c.topCount - c.botCount);
+                                                const inBox10 = c.showBox10 && idx < topNeeded;
+                                                return `<span class="w-6 h-6 rounded-full ${c.bg} border ${c.border} text-white font-extrabold text-[9px] flex items-center justify-center ${crossed ? 'opacity-30 line-through' : ''} ${inBox10 ? 'ring-2 ring-amber-400' : ''}">${c.disc}</span>`;
+                                            }).join("")}
+                                        </div>
+                                        ${op === "+" ? `
+                                            <div class="min-h-[54px] p-1.5 rounded-xl bg-white border border-dashed border-slate-300 flex flex-wrap gap-1 content-start">
+                                                ${Array.from({ length: c.botCount }).map((_, idx) => {
+                                                    const inBox10 = c.showBox10 && idx < botNeeded;
+                                                    return `<span class="w-6 h-6 rounded-full ${c.bg} border ${c.border} text-white font-extrabold text-[9px] flex items-center justify-center opacity-85 ${inBox10 ? 'ring-2 ring-amber-400' : ''}">${c.disc}</span>`;
+                                                }).join("")}
+                                            </div>
+                                        ` : `
+                                            <div class="text-center text-[11px] font-bold text-rose-600 py-1">
+                                                Take away ${c.botCount}
+                                            </div>
+                                        `}
+                                    </div>
+                                </div>
+                            `;
+                            }).join("")}
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold text-indigo-950">${stepDescriptions[step]}</p>
+                        <span class="text-xs font-extrabold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 whitespace-nowrap self-start sm:self-center">
+                            Step ${step} of 3
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2C. 3-D SHAPES (P2)
+        // ==========================================
+        function selectP2Shape3D(id) {
+            toolState.p2Selected3D = id;
+            toolState.p2Rot3DX = -20;
+            toolState.p2Rot3DY = 30;
+            renderActiveManipulative();
+        }
+        function rotateP2Shape3D(dx, dy) {
+            toolState.p2Rot3DX = (toolState.p2Rot3DX + dx + 360) % 360;
+            toolState.p2Rot3DY = (toolState.p2Rot3DY + dy + 360) % 360;
+            renderActiveManipulative();
+        }
+        function resetP2Shape3DRotation() {
+            toolState.p2Rot3DX = -20;
+            toolState.p2Rot3DY = 30;
+            renderActiveManipulative();
+        }
+        function projectP2Point3D(pt, rotXDeg, rotYDeg) {
+            const rx = (rotXDeg * Math.PI) / 180;
+            const ry = (rotYDeg * Math.PI) / 180;
+            const x1 = pt[0] * Math.cos(ry) + pt[2] * Math.sin(ry);
+            const z1 = -pt[0] * Math.sin(ry) + pt[2] * Math.cos(ry);
+            const y2 = pt[1] * Math.cos(rx) - z1 * Math.sin(rx);
+            const z2 = pt[1] * Math.sin(rx) + z1 * Math.cos(rx);
+            const scale = 300 / (300 + z2);
+            return { x: 110 + x1 * scale, y: 110 - y2 * scale, z: z2 };
+        }
+        function buildP2Shape3DSVG(shapeKey, rotX, rotY) {
+            const guideAxes = `
+                <line x1="110" y1="16" x2="110" y2="204" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="26" y1="110" x2="194" y2="110" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+            `;
+
+            if (shapeKey === "cube" || shapeKey === "cuboid") {
+                const hw = shapeKey === "cuboid" ? 56 : 42;
+                const hh = shapeKey === "cuboid" ? 34 : 42;
+                const hd = shapeKey === "cuboid" ? 34 : 42;
+                const verts = [
+                    [-hw, -hh, -hd], [hw, -hh, -hd], [hw, hh, -hd], [-hw, hh, -hd],
+                    [-hw, -hh, hd],  [hw, -hh, hd],  [hw, hh, hd],  [-hw, hh, hd]
+                ];
+                const faces = [
+                    { idx: [4, 5, 6, 7], color: "#6366f1" },
+                    { idx: [1, 0, 3, 2], color: "#4f46e5" },
+                    { idx: [3, 2, 6, 7], color: "#a5b4fc" },
+                    { idx: [0, 1, 5, 4], color: "#4338ca" },
+                    { idx: [5, 1, 2, 6], color: "#818cf8" },
+                    { idx: [0, 4, 7, 3], color: "#3730a3" }
+                ];
+                const proj = verts.map(v => projectP2Point3D(v, rotX, rotY));
+                const sorted = faces.map(f => {
+                    const pts = f.idx.map(i => proj[i]);
+                    const avgZ = pts.reduce((s, p) => s + p.z, 0) / pts.length;
+                    return { pts, avgZ, color: f.color };
+                }).sort((a, b) => b.avgZ - a.avgZ);
+
+                return `
+                    <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48">
+                        ${guideAxes}
+                        ${sorted.map(f => `
+                            <polygon points="${f.pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}"
+                                fill="${f.color}" stroke="#1e1b4b" stroke-width="2.5" stroke-linejoin="round"/>
+                        `).join("")}
+                    </svg>
+                `;
+            }
+
+            if (shapeKey === "cylinder") {
+                const R = 38, H = 46, N = 24;
+                const topRing = [], botRing = [];
+                for (let i = 0; i < N; i++) {
+                    const a = (i / N) * Math.PI * 2;
+                    topRing.push(projectP2Point3D([R * Math.cos(a), H, R * Math.sin(a)], rotX, rotY));
+                    botRing.push(projectP2Point3D([R * Math.cos(a), -H, R * Math.sin(a)], rotX, rotY));
+                }
+                const quads = [];
+                for (let i = 0; i < N; i++) {
+                    const j = (i + 1) % N;
+                    const pts = [topRing[i], topRing[j], botRing[j], botRing[i]];
+                    const avgZ = pts.reduce((s, p) => s + p.z, 0) / 4;
+                    quads.push({ pts, avgZ, color: i % 2 === 0 ? "#10b981" : "#059669" });
+                }
+                const topAvgZ = topRing.reduce((s, p) => s + p.z, 0) / N;
+                const botAvgZ = botRing.reduce((s, p) => s + p.z, 0) / N;
+                const dottedIndices = [0, 6, 12, 18];
+
+                return `
+                    <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48">
+                        ${guideAxes}
+                        ${topAvgZ >= botAvgZ ? `<polygon points="${topRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#6ee7b7" stroke="#064e3b" stroke-width="2.5"/>` : ""}
+                        ${botAvgZ > topAvgZ ? `<polygon points="${botRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#047857" stroke="#064e3b" stroke-width="2.5"/>` : ""}
+                        ${quads.sort((a, b) => b.avgZ - a.avgZ).map(q => `
+                            <polygon points="${q.pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${q.color}" stroke="${q.color}" stroke-width="0.6"/>
+                        `).join("")}
+                        ${dottedIndices.map(idx => {
+                            const tp = topRing[idx], bp = botRing[idx];
+                            if (tp.z > 6) return "";
+                            return `<line x1="${tp.x.toFixed(1)}" y1="${tp.y.toFixed(1)}" x2="${bp.x.toFixed(1)}" y2="${bp.y.toFixed(1)}" stroke="#ecfdf5" stroke-width="2" stroke-dasharray="3.5 3.5"/>`;
+                        }).join("")}
+                        ${topAvgZ < botAvgZ ? `<polygon points="${topRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#6ee7b7" stroke="#064e3b" stroke-width="2.5"/>` : ""}
+                        ${botAvgZ <= topAvgZ ? `<polygon points="${botRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#047857" stroke="#064e3b" stroke-width="2.5"/>` : ""}
+                    </svg>
+                `;
+            }
+
+            if (shapeKey === "cone") {
+                const R = 42, H = 52, N = 24;
+                const apex = projectP2Point3D([0, H, 0], rotX, rotY);
+                const baseRing = [];
+                for (let i = 0; i < N; i++) {
+                    const a = (i / N) * Math.PI * 2;
+                    baseRing.push(projectP2Point3D([R * Math.cos(a), -H * 0.75, R * Math.sin(a)], rotX, rotY));
+                }
+                const tris = [];
+                for (let i = 0; i < N; i++) {
+                    const j = (i + 1) % N;
+                    const pts = [apex, baseRing[i], baseRing[j]];
+                    const avgZ = pts.reduce((s, p) => s + p.z, 0) / 3;
+                    tris.push({ pts, avgZ, color: i % 2 === 0 ? "#fbbf24" : "#f59e0b" });
+                }
+                const baseAvgZ = baseRing.reduce((s, p) => s + p.z, 0) / N;
+                const dottedIndices = [0, 6, 12, 18];
+
+                return `
+                    <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48">
+                        ${guideAxes}
+                        ${baseAvgZ > apex.z ? `<polygon points="${baseRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>` : ""}
+                        ${tris.sort((a, b) => b.avgZ - a.avgZ).map(t => `
+                            <polygon points="${t.pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="${t.color}" stroke="${t.color}" stroke-width="0.6"/>
+                        `).join("")}
+                        ${dottedIndices.map(idx => {
+                            const bp = baseRing[idx];
+                            if (bp.z > 8) return "";
+                            return `<line x1="${apex.x.toFixed(1)}" y1="${apex.y.toFixed(1)}" x2="${bp.x.toFixed(1)}" y2="${bp.y.toFixed(1)}" stroke="#fffbeb" stroke-width="2" stroke-dasharray="3.5 3.5"/>`;
+                        }).join("")}
+                        ${baseAvgZ <= apex.z ? `<polygon points="${baseRing.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>` : ""}
+                    </svg>
+                `;
+            }
+
+            // Sphere
+            const R = 50, steps = 18;
+            const longitudes = [0, Math.PI / 2];
+            const meridianPaths = longitudes.map(lon => {
+                const pts = [];
+                for (let i = 0; i <= steps; i++) {
+                    const lat = -Math.PI / 2 + (i / steps) * Math.PI;
+                    const x = R * Math.cos(lat) * Math.cos(lon);
+                    const y = R * Math.sin(lat);
+                    const z = R * Math.cos(lat) * Math.sin(lon);
+                    pts.push(projectP2Point3D([x, y, z], rotX, rotY));
+                }
+                return pts.filter(p => p.z <= 12);
+            });
+
+            return `
+                <svg viewBox="0 0 220 220" class="w-44 h-44 sm:w-48 sm:h-48">
+                    ${guideAxes}
+                    <defs>
+                        <radialGradient id="sphereGrad" cx="35%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fda4af"/>
+                            <stop offset="55%" stop-color="#f43f5e"/>
+                            <stop offset="100%" stop-color="#9f1239"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="110" cy="110" r="50" fill="url(#sphereGrad)" stroke="#881337" stroke-width="2.5"/>
+                    ${meridianPaths.map(pts => pts.length > 1 ? `
+                        <polyline points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")}" fill="none" stroke="#ffe4e6" stroke-width="2" stroke-dasharray="3.5 3.5"/>
+                    ` : "").join("")}
+                </svg>
+            `;
+        }
+        function render3DShapesTool(stage) {
+            const solids = {
+                cube: { name: "Cube", flat: 6, curved: 0, edges: 12, vertices: 8, desc: "6 identical square flat faces, 12 edges, and 8 vertices." },
+                cuboid: { name: "Cuboid", flat: 6, curved: 0, edges: 12, vertices: 8, desc: "6 rectangular flat faces, 12 edges, and 8 vertices." },
+                cylinder: { name: "Cylinder", flat: 2, curved: 1, edges: 2, vertices: 0, desc: "2 circular flat faces, 1 curved surface, and 0 vertices." },
+                cone: { name: "Cone", flat: 1, curved: 1, edges: 1, vertices: 1, desc: "1 circular flat face, 1 curved surface, and 1 vertex." },
+                sphere: { name: "Sphere", flat: 0, curved: 1, edges: 0, vertices: 0, desc: "0 flat faces, 1 curved surface, 0 edges, and 0 vertices." }
+            };
+            const s = solids[toolState.p2Selected3D] || solids.cube;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap gap-2">
+                        ${Object.keys(solids).map(k => `
+                            <button type="button" onclick="selectP2Shape3D('${k}')"
+                                class="px-4 py-2 rounded-xl font-bold text-xs sm:text-sm cursor-pointer transition ${
+                                    toolState.p2Selected3D === k ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                }">${solids[k].name}</button>
+                        `).join("")}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center space-y-3">
+                            ${buildP2Shape3DSVG(toolState.p2Selected3D, toolState.p2Rot3DX, toolState.p2Rot3DY)}
+                            <div class="flex flex-col items-center gap-1.5">
+                                <button type="button" onclick="rotateP2Shape3D(-18, 0)" class="px-4 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs shadow-2xs cursor-pointer">↑ Up</button>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="rotateP2Shape3D(0, -24)" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs shadow-2xs cursor-pointer">← Left</button>
+                                    <button type="button" onclick="resetP2Shape3DRotation()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-2xs cursor-pointer">↻ Reset</button>
+                                    <button type="button" onclick="rotateP2Shape3D(0, 24)" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs shadow-2xs cursor-pointer">Right →</button>
+                                </div>
+                                <button type="button" onclick="rotateP2Shape3D(18, 0)" class="px-4 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-bold text-xs shadow-2xs cursor-pointer">↓ Down</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h3 class="text-2xl font-extrabold text-slate-900">${s.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 font-medium">${s.desc}</p>
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100">
+                                    <span class="text-xs font-bold text-indigo-600 block">Flat Faces</span>
+                                    <span class="text-xl font-extrabold text-slate-900">${s.flat}</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-100">
+                                    <span class="text-xs font-bold text-sky-600 block">Curved Surfaces</span>
+                                    <span class="text-xl font-extrabold text-slate-900">${s.curved}</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100">
+                                    <span class="text-xs font-bold text-amber-700 block">Edges</span>
+                                    <span class="text-xl font-extrabold text-slate-900">${s.edges}</span>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                    <span class="text-xs font-bold text-emerald-700 block">Vertices</span>
+                                    <span class="text-xl font-extrabold text-slate-900">${s.vertices}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2E. PART-WHOLE & COMPARISON MODELS (P2)
+        // ==========================================
+        function updateBarModel(field, val) {
+            if (field === "mode") toolState.bmMode = val;
+            if (field === "a") toolState.bmPartA = Math.max(2, Math.min(60, val));
+            if (field === "b") toolState.bmPartB = Math.max(2, Math.min(60, val));
+            renderActiveManipulative();
+        }
+
+        function renderBarModelTool(stage) {
+            const a = toolState.bmPartA;
+            const b = toolState.bmPartB;
+            const total = a + b;
+            const diff = Math.abs(a - b);
+            const maxBar = Math.max(a, b, 1);
+            const aPct = (a / maxBar) * 100;
+            const bPct = (b / maxBar) * 100;
+            const diffPct = (diff / maxBar) * 100;
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex gap-2">
+                            <button type="button" onclick="updateBarModel('mode', 'part-whole')" class="px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${toolState.bmMode === 'part-whole' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">Part-Whole Model</button>
+                            <button type="button" onclick="updateBarModel('mode', 'comparison')" class="px-4 py-2 rounded-xl font-bold text-xs cursor-pointer ${toolState.bmMode === 'comparison' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}">Comparison Model</button>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border">
+                                <span class="text-xs font-bold">Part A:</span>
+                                <button type="button" onclick="updateBarModel('a', ${a - 2})" class="w-7 h-7 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                                <span class="font-extrabold text-sm w-6 text-center">${a}</span>
+                                <button type="button" onclick="updateBarModel('a', ${a + 2})" class="w-7 h-7 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border">
+                                <span class="text-xs font-bold">Part B:</span>
+                                <button type="button" onclick="updateBarModel('b', ${b - 2})" class="w-7 h-7 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                                <span class="font-extrabold text-sm w-6 text-center">${b}</span>
+                                <button type="button" onclick="updateBarModel('b', ${b + 2})" class="w-7 h-7 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${toolState.bmMode === "part-whole" ? `
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="text-center font-extrabold text-sm text-indigo-700">Whole = ${total}</div>
+                            <div class="w-full h-14 rounded-2xl overflow-hidden flex border-2 border-slate-800 shadow-xs">
+                                <div style="width: ${(a / total) * 100}%" class="bg-indigo-500 text-white font-extrabold flex items-center justify-center border-r-2 border-slate-800">${a}</div>
+                                <div style="width: ${(b / total) * 100}%" class="bg-emerald-500 text-white font-extrabold flex items-center justify-center">${b}</div>
+                            </div>
+                            <div class="w-full flex text-center text-xs font-extrabold text-slate-700 pt-1">
+                                <div style="width: ${(a / total) * 100}%">Part A</div>
+                                <div style="width: ${(b / total) * 100}%">Part B</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950 space-y-1">
+                            <div>Part A + Part B = Whole</div>
+                            <div class="text-lg sm:text-xl">${a} + ${b} = ${total}</div>
+                        </div>
+                    ` : `
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-0">
+                            <div class="flex items-center">
+                                <span class="w-10 font-extrabold text-lg text-slate-900 text-right pr-3 flex-shrink-0">A</span>
+                                <div class="flex-1 flex items-center">
+                                    <div style="width: ${aPct}%" class="h-14 bg-indigo-500 text-white font-extrabold text-lg flex items-center justify-center border-2 border-slate-900">${a}</div>
+                                    ${a < b ? `
+                                        <div style="width: ${diffPct}%" class="h-14 relative flex flex-col justify-end border-r-2 border-dashed border-slate-500">
+                                            <svg class="w-full h-4 translate-y-[8px]" viewBox="0 0 100 16" preserveAspectRatio="none">
+                                                <line x1="2" y1="8" x2="98" y2="8" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                                <polyline points="8,3 2,8 8,13" fill="none" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                                <polyline points="92,3 98,8 92,13" fill="none" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                            </svg>
+                                            <span class="absolute -bottom-6 inset-x-0 text-center font-extrabold text-sm text-slate-900">${diff}</span>
+                                        </div>
+                                    ` : ""}
+                                </div>
+                            </div>
+                            <div class="flex items-center -mt-[2px]">
+                                <span class="w-10 font-extrabold text-lg text-slate-900 text-right pr-3 flex-shrink-0">B</span>
+                                <div class="flex-1 flex items-center">
+                                    <div style="width: ${bPct}%" class="h-14 bg-emerald-500 text-white font-extrabold text-lg flex items-center justify-center border-2 border-slate-900">${b}</div>
+                                    ${b < a ? `
+                                        <div style="width: ${diffPct}%" class="h-14 relative flex flex-col justify-end border-r-2 border-dashed border-slate-500">
+                                            <svg class="w-full h-4 translate-y-[8px]" viewBox="0 0 100 16" preserveAspectRatio="none">
+                                                <line x1="2" y1="8" x2="98" y2="8" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                                <polyline points="8,3 2,8 8,13" fill="none" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                                <polyline points="92,3 98,8 92,13" fill="none" stroke="#0f172a" stroke-width="2" vector-effect="non-scaling-stroke"/>
+                                            </svg>
+                                            <span class="absolute -bottom-6 inset-x-0 text-center font-extrabold text-sm text-slate-900">${diff}</span>
+                                        </div>
+                                    ` : ""}
+                                </div>
+                            </div>
+                            <div class="h-5"></div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center font-extrabold text-emerald-950 space-y-1">
+                            ${a === b
+                                ? `<div>A is equal to B.</div><div class="text-sm text-emerald-800">${a} − ${b} = 0</div>`
+                                : a > b
+                                    ? `<div>A is ${diff} more than B.</div><div>B is ${diff} fewer than A.</div><div class="text-sm text-emerald-800 pt-1">${a} − ${b} = ${diff} &nbsp;|&nbsp; ${b} + ${diff} = ${a}</div>`
+                                    : `<div>B is ${diff} more than A.</div><div>A is ${diff} fewer than B.</div><div class="text-sm text-emerald-800 pt-1">${b} − ${a} = ${diff} &nbsp;|&nbsp; ${a} + ${diff} = ${b}</div>`
+                            }
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2F. MULTIPLICATION & DIVISION ARRAYS (P2)
+        // ==========================================
+        function updateArrayDim(dim, delta) {
+            if (dim === "rows") toolState.arrRows = Math.max(1, Math.min(6, toolState.arrRows + delta));
+            if (dim === "cols") toolState.arrCols = Math.max(1, Math.min(10, toolState.arrCols + delta));
+            renderActiveManipulative();
+        }
+        function renderArraysTool(stage) {
+            const total = toolState.arrRows * toolState.arrCols;
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-2xl border">
+                            <span class="text-xs font-bold text-slate-600">Groups (Rows):</span>
+                            <button type="button" onclick="updateArrayDim('rows', -1)" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                            <span class="font-extrabold text-base w-6 text-center">${toolState.arrRows}</span>
+                            <button type="button" onclick="updateArrayDim('rows', 1)" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-2xl border">
+                            <span class="text-xs font-bold text-slate-600">Items per Group:</span>
+                            <button type="button" onclick="updateArrayDim('cols', -1)" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">−</button>
+                            <span class="font-extrabold text-base w-6 text-center">${toolState.arrCols}</span>
+                            <button type="button" onclick="updateArrayDim('cols', 1)" class="w-8 h-8 rounded-lg bg-white border font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 inline-flex flex-col gap-2.5">
+                            ${Array.from({ length: toolState.arrRows }).map((_, rIdx) => `
+                                <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-white border-2 border-dashed border-indigo-300 shadow-2xs">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 w-16">Group ${rIdx + 1}</span>
+                                    <div class="flex gap-2">
+                                        ${Array.from({ length: toolState.arrCols }).map(() => `
+                                            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-indigo-500 border border-indigo-700 shadow-2xs pulse-pop"></span>
+                                        `).join("")}
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center font-extrabold text-indigo-950">
+                            Multiplication: ${toolState.arrRows} × ${toolState.arrCols} = ${total}
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center font-extrabold text-emerald-950">
+                            Division: ${total} ÷ ${toolState.arrRows} = ${toolState.arrCols}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 2G. INTERACTIVE FRACTION WALL (P2)
+        // ==========================================
+        function toggleWallTile(den, idx) {
+            const key = `${den}-${idx}`;
+            toolState.p2WallSelected[key] = !toolState.p2WallSelected[key];
+            renderActiveManipulative();
+        }
+        function renderFractionWallTool(stage) {
+            const rows = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+            const colors = ["bg-slate-700", "bg-indigo-500", "bg-emerald-500", "bg-amber-500", "bg-rose-500", "bg-sky-500", "bg-violet-500", "bg-teal-500", "bg-orange-500"];
+
+            stage.innerHTML = `
+                <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
+                    ${rows.map((den, rIdx) => `
+                        <div class="grid gap-1" style="grid-template-columns: repeat(${den}, minmax(0, 1fr));">
+                            ${Array.from({ length: den }).map((_, i) => {
+                                const active = !!toolState.p2WallSelected[`${den}-${i}`];
+                                return `
+                                    <button type="button" onclick="toggleWallTile(${den}, ${i})"
+                                        class="h-10 rounded-lg border font-bold text-xs flex items-center justify-center cursor-pointer transition ${
+                                            active ? `${colors[rIdx]} text-white border-slate-900 shadow-xs` : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300"
+                                        }">
+                                        ${den === 1 ? "1 Whole" : renderStackedFraction(1, den, "xs")}
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // HELPER: GREATEST COMMON DIVISOR
+        // ==========================================
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        // ==========================================
+        // 3B. EXPLORING ANGLES (P3)
+        // ==========================================
+        function setP3AngleDeg(deg) {
+            toolState.p3AngleDeg = Math.max(10, Math.min(170, deg));
+            renderActiveManipulative();
+        }
+        function renderRightAngleTool(stage) {
+            const deg = toolState.p3AngleDeg;
+            const rad = (deg * Math.PI) / 180;
+            const cx = 130, cy = 165, len = 115;
+            const x2 = cx + len * Math.cos(rad);
+            const y2 = cy - len * Math.sin(rad);
+
+            let angleType = "Right Angle";
+            let badgeStyle = "bg-emerald-100 text-emerald-900 border-emerald-300";
+            let desc = "A right angle measures exactly 90° (like the corner of a square).";
+            if (deg < 90) {
+                angleType = "Acute Angle";
+                badgeStyle = "bg-sky-100 text-sky-900 border-sky-300";
+                desc = "An acute angle is smaller than a right angle (greater than 0° and less than 90°).";
+            } else if (deg > 90) {
+                angleType = "Obtuse Angle";
+                badgeStyle = "bg-amber-100 text-amber-900 border-amber-300";
+                desc = "An obtuse angle is greater than a right angle (greater than 90° and less than 180°).";
+            }
+
+            const arcR = 36;
+            const ax = cx + arcR * Math.cos(rad);
+            const ay = cy - arcR * Math.sin(rad);
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="flex flex-col items-center bg-slate-50 rounded-2xl border border-slate-200 p-4">
+                        <svg viewBox="0 0 280 200" class="w-full max-w-[290px] h-48">
+                            <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 125}" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+                            ${deg === 90 ? `
+                                <rect x="${cx}" y="${cy - 24}" width="24" height="24" fill="rgba(16, 185, 129, 0.2)" stroke="#059669" stroke-width="2.5"/>
+                            ` : `
+                                <path d="M ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${ax} ${ay}" fill="none" stroke="#4f46e5" stroke-width="3"/>
+                            `}
+                            <line x1="${cx}" y1="${cy}" x2="${cx + len}" y2="${cy}" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="${cx}" cy="${cy}" r="6" fill="#e11d48"/>
+                        </svg>
+                        <input type="range" min="15" max="165" value="${deg}" oninput="setP3AngleDeg(parseInt(this.value))" class="w-full mt-2 cursor-pointer"/>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="setP3AngleDeg(45)" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 font-bold text-xs cursor-pointer">Acute (45°)</button>
+                            <button type="button" onclick="setP3AngleDeg(90)" class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-xs cursor-pointer">Right Angle (90°)</button>
+                            <button type="button" onclick="setP3AngleDeg(135)" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-xs cursor-pointer">Obtuse (135°)</button>
+                        </div>
+                        <div class="p-4 rounded-2xl border ${badgeStyle}">
+                            <span class="text-xs font-extrabold uppercase tracking-wider block">Angle Classification</span>
+                            <span class="text-2xl font-extrabold block mt-0.5">${angleType} (${deg}°)</span>
+                            <p class="text-xs font-medium mt-1.5 opacity-90">${desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3C. AREA & PERIMETER GRID (P3)
+        // ==========================================
+        function toggleGridCell(r, c) {
+            toolState.gridCells[r][c] = !toolState.gridCells[r][c];
+            renderActiveManipulative();
+        }
+        function renderAreaPerimTool(stage) {
+            const rows = toolState.gridCells.length;
+            const cols = toolState.gridCells[0].length;
+            let area = 0;
+            let perimeter = 0;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (toolState.gridCells[r][c]) {
+                        area++;
+                        if (r === 0 || !toolState.gridCells[r - 1][c]) perimeter++;
+                        if (r === rows - 1 || !toolState.gridCells[r + 1][c]) perimeter++;
+                        if (c === 0 || !toolState.gridCells[r][c - 1]) perimeter++;
+                        if (c === cols - 1 || !toolState.gridCells[r][c + 1]) perimeter++;
+                    }
+                }
+            }
+
+            stage.innerHTML = `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                    <div class="flex justify-center">
+                        <div class="grid gap-1 p-3 bg-slate-100 rounded-2xl border border-slate-300" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr));">
+                            ${toolState.gridCells.map((row, r) => row.map((filled, c) => `
+                                <button type="button" onclick="toggleGridCell(${r}, ${c})"
+                                    class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg border transition cursor-pointer ${
+                                        filled ? "bg-emerald-500 border-emerald-700 shadow-2xs" : "bg-white border-slate-300 hover:bg-emerald-50"
+                                    }"></button>
+                            `).join("")).join("")}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                            <span class="text-xs font-bold uppercase text-emerald-700 block">Area (1-cm squares)</span>
+                            <span class="text-2xl font-extrabold text-emerald-950">${area} cm²</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-center">
+                            <span class="text-xs font-bold uppercase text-indigo-700 block">Perimeter (outer edges)</span>
+                            <span class="text-2xl font-extrabold text-indigo-950">${perimeter} cm</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3D. LONG DIVISION WITH PROMPTS (P3)
+        // ==========================================
+        function updateLongDivInputs() {
+            const inputDividend = document.getElementById("ld-input-dividend");
+            const inputDivisor = document.getElementById("ld-input-divisor");
+            let dividend = parseInt(inputDividend ? inputDividend.value : toolState.p3DivDividend, 10);
+            let divisor = parseInt(inputDivisor ? inputDivisor.value : toolState.p3DivDivisor, 10);
+            if (isNaN(dividend)) dividend = 84;
+            if (isNaN(divisor)) divisor = 4;
+            toolState.p3DivDividend = Math.max(10, Math.min(999, dividend));
+            toolState.p3DivDivisor = Math.max(2, Math.min(9, divisor));
+            toolState.p3DivStep = 0;
+            renderActiveManipulative();
+        }
+        function setLongDivProblem(dividend, divisor) {
+            toolState.p3DivDividend = dividend;
+            toolState.p3DivDivisor = divisor;
+            toolState.p3DivStep = 0;
+            renderActiveManipulative();
+        }
+        function stepLongDivision(delta) {
+            const maxSteps = toolState.p3DivDividend >= 100 ? 11 : 7;
+            toolState.p3DivStep = Math.max(0, Math.min(maxSteps, toolState.p3DivStep + delta));
+            renderActiveManipulative();
+        }
+        function solveLongDivisionAll() {
+            toolState.p3DivStep = toolState.p3DivDividend >= 100 ? 11 : 7;
+            renderActiveManipulative();
+        }
+        function renderLongDivisionTool(stage) {
+            const dividend = toolState.p3DivDividend;
+            const divisor = toolState.p3DivDivisor;
+            const is3Digit = dividend >= 100;
+            const step = toolState.p3DivStep;
+            const maxSteps = is3Digit ? 11 : 7;
+
+            const quotientVal = Math.floor(dividend / divisor);
+            const remainderVal = dividend % divisor;
+            const answerDisplay = remainderVal > 0 ? `${quotientVal} R ${remainderVal}` : `${quotientVal}`;
+
+            let tableHTML = "";
+            let prompts = [];
+
+            if (!is3Digit) {
+                const tensDigit = Math.floor(dividend / 10);
+                const onesDigit = dividend % 10;
+                const qTens = Math.floor(tensDigit / divisor);
+                const prodTens = qTens * divisor;
+                const remTens = tensDigit - prodTens;
+                const broughtDown = remTens * 10 + onesDigit;
+                const qOnes = Math.floor(broughtDown / divisor);
+                const prodOnes = qOnes * divisor;
+                const finalRem = broughtDown - prodOnes;
+
+                prompts = [
+                    `Ready! Let's divide ${dividend} by ${divisor}. Start with the Tens digit (${tensDigit}).`,
+                    `Step 1 (Divide Tens): How many ${divisor}s are in ${tensDigit}? → ${qTens}. Write ${qTens} above the Tens place.`,
+                    `Step 2 (Multiply): ${qTens} × ${divisor} = ${prodTens}. Write ${prodTens} below ${tensDigit}.`,
+                    `Step 3 (Subtract): ${tensDigit} − ${prodTens} = ${remTens}.`,
+                    `Step 4 (Bring Down): Bring down the Ones digit (${onesDigit}) next to ${remTens} to make ${broughtDown}.`,
+                    `Step 5 (Divide Ones): How many ${divisor}s are in ${broughtDown}? → ${qOnes}. Write ${qOnes} above the Ones place.`,
+                    `Step 6 (Multiply): ${qOnes} × ${divisor} = ${prodOnes}. Write ${prodOnes} below ${broughtDown}.`,
+                    `Step 7 (Subtract): ${broughtDown} − ${prodOnes} = ${finalRem}. Answer: ${answerDisplay}!`
+                ];
+
+                tableHTML = `
+                    <table class="border-collapse font-mono font-extrabold text-2xl sm:text-3xl text-center">
+                        <tr>
+                            <td class="w-10"></td>
+                            <td class="w-12 sm:w-14 px-1 pb-2">
+                                <span class="inline-block w-full px-1.5 py-0.5 rounded-md bg-amber-400 text-white font-sans font-bold text-[10px] shadow-2xs">Tens</span>
+                            </td>
+                            <td class="w-12 sm:w-14 px-1 pb-2">
+                                <span class="inline-block w-full px-1.5 py-0.5 rounded-md bg-sky-500 text-white font-sans font-bold text-[10px] shadow-2xs">Ones</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="w-10"></td>
+                            <td class="${qTens === 0 ? 'text-slate-300' : 'text-amber-500'} pb-0.5">${step >= 1 ? qTens : ""}</td>
+                            <td class="text-sky-500 pb-0.5">${step >= 5 ? qOnes : ""}</td>
+                        </tr>
+                        <tr>
+                            <td class="pr-2.5 border-r-4 border-slate-900 text-slate-900">${divisor}</td>
+                            <td class="border-t-4 border-slate-900 pt-1 text-amber-500">${tensDigit}</td>
+                            <td class="border-t-4 border-slate-900 pt-1 text-sky-500">${onesDigit}</td>
+                        </tr>
+                        ${step >= 2 ? `<tr class="${prodTens === 0 ? 'text-slate-300' : 'text-rose-600'}"><td class="pr-2 text-xl">−</td><td class="border-b-2 border-slate-400">${prodTens}</td><td></td></tr>` : ""}
+                        ${step >= 3 ? `<tr><td></td><td class="${remTens === 0 ? 'text-slate-300' : 'text-slate-900'}">${remTens === 0 && step >= 4 ? "" : remTens}</td><td class="text-sky-500">${step >= 4 ? onesDigit : ""}</td></tr>` : ""}
+                        ${step >= 6 ? `<tr class="${prodOnes === 0 ? 'text-slate-300' : 'text-rose-600'}"><td class="pr-2 text-xl">−</td><td class="border-b-2 border-slate-400">${prodOnes >= 10 ? Math.floor(prodOnes / 10) : ""}</td><td class="border-b-2 border-slate-400">${prodOnes % 10}</td></tr>` : ""}
+                        ${step >= 7 ? `<tr class="text-emerald-600"><td></td><td></td><td class="pt-1">${finalRem}</td></tr>` : ""}
+                    </table>
+                `;
+            } else {
+                const hDigit = Math.floor(dividend / 100);
+                const tDigit = Math.floor((dividend % 100) / 10);
+                const oDigit = dividend % 10;
+
+                const qH = Math.floor(hDigit / divisor);
+                const prodH = qH * divisor;
+                const remH = hDigit - prodH;
+
+                const downT = remH * 10 + tDigit;
+                const qT = Math.floor(downT / divisor);
+                const prodT = qT * divisor;
+                const remT = downT - prodT;
+
+                const downO = remT * 10 + oDigit;
+                const qO = Math.floor(downO / divisor);
+                const prodO = qO * divisor;
+                const finalRem = downO - prodO;
+
+                prompts = [
+                    `Ready! Let's divide ${dividend} by ${divisor}. Start with the Hundreds digit (${hDigit}).`,
+                    `Step 1 (Divide Hundreds): How many ${divisor}s are in ${hDigit}? → ${qH}. Write ${qH} above the Hundreds place.`,
+                    `Step 2 (Multiply): ${qH} × ${divisor} = ${prodH}. Write ${prodH} below ${hDigit}.`,
+                    `Step 3 (Subtract): ${hDigit} − ${prodH} = ${remH}.`,
+                    `Step 4 (Bring Down Tens): Bring down ${tDigit} next to ${remH} to make ${downT}.`,
+                    `Step 5 (Divide Tens): How many ${divisor}s are in ${downT}? → ${qT}. Write ${qT} above the Tens place.`,
+                    `Step 6 (Multiply): ${qT} × ${divisor} = ${prodT}. Write ${prodT} below ${downT}.`,
+                    `Step 7 (Subtract): ${downT} − ${prodT} = ${remT}.`,
+                    `Step 8 (Bring Down Ones): Bring down ${oDigit} next to ${remT} to make ${downO}.`,
+                    `Step 9 (Divide Ones): How many ${divisor}s are in ${downO}? → ${qO}. Write ${qO} above the Ones place.`,
+                    `Step 10 (Multiply): ${qO} × ${divisor} = ${prodO}. Write ${prodO} below ${downO}.`,
+                    `Step 11 (Subtract): ${downO} − ${prodO} = ${finalRem}. Answer: ${answerDisplay}!`
+                ];
+
+                tableHTML = `
+                    <table class="border-collapse font-mono font-extrabold text-2xl sm:text-3xl text-center">
+                        <tr>
+                            <td class="w-10"></td>
+                            <td class="w-12 sm:w-14 px-1 pb-2">
+                                <span class="inline-block w-full px-1.5 py-0.5 rounded-md bg-pink-500 text-white font-sans font-bold text-[10px] shadow-2xs">Hundreds</span>
+                            </td>
+                            <td class="w-12 sm:w-14 px-1 pb-2">
+                                <span class="inline-block w-full px-1.5 py-0.5 rounded-md bg-amber-400 text-white font-sans font-bold text-[10px] shadow-2xs">Tens</span>
+                            </td>
+                            <td class="w-12 sm:w-14 px-1 pb-2">
+                                <span class="inline-block w-full px-1.5 py-0.5 rounded-md bg-sky-500 text-white font-sans font-bold text-[10px] shadow-2xs">Ones</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="w-10"></td>
+                            <td class="${qH === 0 ? 'text-slate-300' : 'text-pink-500'} pb-0.5">${step >= 1 ? qH : ""}</td>
+                            <td class="${qH === 0 && qT === 0 ? 'text-slate-300' : 'text-amber-500'} pb-0.5">${step >= 5 ? qT : ""}</td>
+                            <td class="text-sky-500 pb-0.5">${step >= 9 ? qO : ""}</td>
+                        </tr>
+                        <tr>
+                            <td class="pr-2.5 border-r-4 border-slate-900 text-slate-900">${divisor}</td>
+                            <td class="border-t-4 border-slate-900 pt-1 text-pink-500">${hDigit}</td>
+                            <td class="border-t-4 border-slate-900 pt-1 text-amber-500">${tDigit}</td>
+                            <td class="border-t-4 border-slate-900 pt-1 text-sky-500">${oDigit}</td>
+                        </tr>
+                        ${step >= 2 ? `<tr class="${prodH === 0 ? 'text-slate-300' : 'text-rose-600'}"><td class="pr-2 text-xl">−</td><td class="border-b-2 border-slate-400">${prodH}</td><td></td><td></td></tr>` : ""}
+                        ${step >= 3 ? `<tr><td></td><td class="${remH === 0 ? 'text-slate-300' : 'text-slate-900'}">${remH === 0 && step >= 4 ? "" : remH}</td><td class="text-amber-500">${step >= 4 ? tDigit : ""}</td><td></td></tr>` : ""}
+                        ${step >= 6 ? `<tr class="${prodT === 0 ? 'text-slate-300' : 'text-rose-600'}"><td class="pr-2 text-xl">−</td><td class="border-b-2 border-slate-400">${prodT >= 10 ? Math.floor(prodT / 10) : ""}</td><td class="border-b-2 border-slate-400">${prodT % 10}</td><td></td></tr>` : ""}
+                        ${step >= 7 ? `<tr><td></td><td></td><td class="${remT === 0 ? 'text-slate-300' : 'text-slate-900'}">${remT === 0 && step >= 8 ? "" : remT}</td><td class="text-sky-500">${step >= 8 ? oDigit : ""}</td></tr>` : ""}
+                        ${step >= 10 ? `<tr class="${prodO === 0 ? 'text-slate-300' : 'text-rose-600'}"><td class="pr-2 text-xl">−</td><td></td><td class="border-b-2 border-slate-400">${prodO >= 10 ? Math.floor(prodO / 10) : ""}</td><td class="border-b-2 border-slate-400">${prodO % 10}</td></tr>` : ""}
+                        ${step >= 11 ? `<tr class="text-emerald-600"><td></td><td></td><td></td><td class="pt-1">${finalRem}</td></tr>` : ""}
+                    </table>
+                `;
+            }
+
+            stage.innerHTML = `
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-4 max-w-5xl w-full mx-auto">
+                    <!-- Top Equation Inputs -->
+                    <div class="flex flex-wrap items-end justify-center gap-2.5 sm:gap-3">
+                        <div class="flex flex-col items-center">
+                            <span class="text-[11px] font-bold text-slate-500 mb-0.5">(10 - 999)</span>
+                            <input id="ld-input-dividend" type="number" min="10" max="999" value="${dividend}" onchange="updateLongDivInputs()" onkeydown="if(event.key==='Enter') updateLongDivInputs()"
+                                class="w-24 sm:w-28 px-2.5 py-1.5 text-center text-xl sm:text-2xl font-extrabold text-slate-900 border-2 border-sky-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-300"/>
+                        </div>
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 pb-1.5">÷</span>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[11px] font-bold text-slate-500 mb-0.5">(2 - 9)</span>
+                            <input id="ld-input-divisor" type="number" min="2" max="9" value="${divisor}" onchange="updateLongDivInputs()" onkeydown="if(event.key==='Enter') updateLongDivInputs()"
+                                class="w-16 sm:w-20 px-2.5 py-1.5 text-center text-xl sm:text-2xl font-extrabold text-slate-900 border-2 border-sky-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-300"/>
+                        </div>
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 pb-1.5">=</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 pb-1 min-w-[76px]">${step >= maxSteps ? answerDisplay : "?"}</span>
+                        <button type="button" onclick="updateLongDivInputs()"
+                            class="ml-1 mb-0.5 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 shadow-sm border-b-2 border-indigo-800 cursor-pointer transition">
+                            Enter ↵
+                        </button>
+                    </div>
+
+                    <!-- Quick Examples -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                        <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">Examples:</span>
+                        <button type="button" onclick="setLongDivProblem(84, 4)" class="px-2.5 py-1 rounded-xl font-bold cursor-pointer ${dividend === 84 && divisor === 4 ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200'}">84 ÷ 4</button>
+                        <button type="button" onclick="setLongDivProblem(75, 3)" class="px-2.5 py-1 rounded-xl font-bold cursor-pointer ${dividend === 75 && divisor === 3 ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200'}">75 ÷ 3</button>
+                        <button type="button" onclick="setLongDivProblem(94, 4)" class="px-2.5 py-1 rounded-xl font-bold cursor-pointer ${dividend === 94 && divisor === 4 ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200'}">94 ÷ 4</button>
+                        <button type="button" onclick="setLongDivProblem(473, 3)" class="px-2.5 py-1 rounded-xl font-bold cursor-pointer ${dividend === 473 && divisor === 3 ? 'bg-indigo-600 text-white' : 'bg-slate-100 hover:bg-slate-200'}">473 ÷ 3</button>
+                    </div>
+
+                    <!-- Main Working Area -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center pt-1">
+                        <div class="md:col-span-6 p-5 rounded-2xl bg-slate-50 border border-slate-200 flex justify-center">
+                            ${tableHTML}
+                        </div>
+                        <div class="md:col-span-6 space-y-3">
+                            <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50 border border-indigo-200 space-y-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 block">Guided Step (${step}/${maxSteps})</span>
+                                <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${prompts[step]}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="stepLongDivision(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-xs sm:text-sm cursor-pointer">← Prev</button>
+                                <button type="button" onclick="stepLongDivision(1)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm cursor-pointer">Next Step →</button>
+                                <button type="button" onclick="solveLongDivisionAll()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm cursor-pointer">Solve All</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // 3E. LONG MULTIPLICATION (P3)
+        // ==========================================
+        function updateLongMultInputs() {
+            const inputA = document.getElementById("lm-input-a");
+            const inputB = document.getElementById("lm-input-b");
+            let a = parseInt(inputA ? inputA.value : toolState.p3MultA, 10);
+            let b = parseInt(inputB ? inputB.value : toolState.p3MultB, 10);
+            if (isNaN(a)) a = 167;
+            if (isNaN(b)) b = 25;
+            toolState.p3MultA = Math.max(11, Math.min(999, a));
+            toolState.p3MultB = Math.max(11, Math.min(99, b));
+            renderActiveManipulative();
+        }
+        function setLongMultPreset(a, b) {
+            toolState.p3MultA = a;
+            toolState.p3MultB = b;
+            toolState.p3MultStep = 3;
+            renderActiveManipulative();
+        }
+        function stepLongMult() {
+            toolState.p3MultStep = (toolState.p3MultStep + 1) % 4;
+            renderActiveManipulative();
+        }
+        function toggleLongMultPV() {
+            toolState.p3MultShowPV = !toolState.p3MultShowPV;
+            renderActiveManipulative();
+        }
+        function toggleLongMultExpand() {
+            toolState.p3MultShowExpand = !toolState.p3MultShowExpand;
+            renderActiveManipulative();
+        }
+        function renderLongMultTool(stage) {
+            const a = toolState.p3MultA;
+            const b = toolState.p3MultB;
+            const step = toolState.p3MultStep;
+            const showPV = toolState.p3MultShowPV;
+            const showExpand = toolState.p3MultShowExpand;
+
+            const onesB = b % 10;
+            const tensB = Math.floor(b / 10);
+            const p1 = a * onesB;
+            const p2 = a * (tensB * 10);
+            const total = a * b;
+
+            const maxLen = Math.max(String(total).length, 4);
+            const pvMeta = [
+                { label: "Ten Th.", bg: "bg-purple-600", text: "text-purple-600" },
+                { label: "Thousands", bg: "bg-emerald-600", text: "text-emerald-600" },
+                { label: "Hundreds", bg: "bg-pink-500", text: "text-pink-500" },
+                { label: "Tens", bg: "bg-amber-400", text: "text-amber-500" },
+                { label: "Ones", bg: "bg-sky-500", text: "text-sky-500" }
+            ].slice(5 - maxLen);
+
+            const toPaddedChars = (num) => String(num).padStart(maxLen, " ").split("");
+            const aChars = toPaddedChars(a);
+            const bChars = toPaddedChars(b);
+            const p1Chars = toPaddedChars(p1);
+            const p2Chars = toPaddedChars(p2);
+            const totChars = toPaddedChars(total);
+
+            const renderDigitRow = (chars, colorize, isPlaceholderZeroLast = false, dim = false) => {
+                return chars.map((ch, idx) => {
+                    const isLastZero = isPlaceholderZeroLast && idx === maxLen - 1 && ch === "0";
+                    const colorClass = isLastZero
+                        ? "text-slate-300"
+                        : colorize
+                            ? pvMeta[idx].text
+                            : "text-slate-900";
+                    return `<td class="w-12 sm:w-14 text-center py-0.5 ${dim ? 'opacity-15' : ''} ${colorClass}">${ch === " " ? "" : ch}</td>`;
+                }).join("");
+            };
+
+            stage.innerHTML = `
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3.5 max-w-5xl w-full mx-auto">
+                    <!-- Top Equation Inputs -->
+                    <div class="flex flex-wrap items-end justify-center gap-2.5 sm:gap-3">
+                        <div class="flex flex-col items-center">
+                            <span class="text-[11px] font-bold text-slate-500 mb-0.5">(11 - 999)</span>
+                            <input id="lm-input-a" type="number" min="11" max="999" value="${a}" onchange="updateLongMultInputs()" onkeydown="if(event.key==='Enter') updateLongMultInputs()"
+                                class="w-24 sm:w-28 px-2.5 py-1.5 text-center text-xl sm:text-2xl font-extrabold text-slate-900 border-2 border-sky-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-300"/>
+                        </div>
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 pb-1.5">×</span>
+                        <div class="flex flex-col items-center">
+                            <span class="text-[11px] font-bold text-slate-500 mb-0.5">(11 - 99)</span>
+                            <input id="lm-input-b" type="number" min="11" max="99" value="${b}" onchange="updateLongMultInputs()" onkeydown="if(event.key==='Enter') updateLongMultInputs()"
+                                class="w-20 sm:w-24 px-2.5 py-1.5 text-center text-xl sm:text-2xl font-extrabold text-slate-900 border-2 border-sky-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-300"/>
+                        </div>
+                        <span class="text-xl sm:text-2xl font-extrabold text-slate-900 pb-1.5">=</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 pb-1 min-w-[76px]">${step >= 3 ? total : "?"}</span>
+                        <button type="button" onclick="updateLongMultInputs()"
+                            class="ml-1 mb-0.5 px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 shadow-sm border-b-2 border-indigo-800 cursor-pointer transition">
+                            Enter ↵
+                        </button>
+                    </div>
+
+                    <!-- Quick Presets & Toggles -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+                        <span class="font-bold text-slate-400 uppercase tracking-wider mr-1">Examples:</span>
+                        <button type="button" onclick="setLongMultPreset(167, 25)" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">167 × 25</button>
+                        <button type="button" onclick="setLongMultPreset(243, 14)" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">243 × 14</button>
+                        <button type="button" onclick="setLongMultPreset(46, 32)" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">46 × 32</button>
+                        <button type="button" onclick="toggleLongMultPV()" class="px-2.5 py-1 rounded-xl border font-bold cursor-pointer ${showPV ? 'bg-pink-50 border-pink-300 text-pink-700' : 'bg-white text-slate-600'}">Place Value</button>
+                        <button type="button" onclick="toggleLongMultExpand()" class="px-2.5 py-1 rounded-xl border font-bold cursor-pointer ${showExpand ? 'bg-purple-50 border-purple-300 text-purple-700' : 'bg-white text-slate-600'}">Expand</button>
+                        <button type="button" onclick="stepLongMult()" class="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-bold cursor-pointer">Step (${step}/3)</button>
+                    </div>
+
+                    <!-- Main Vertical Working Table -->
+                    <div class="overflow-x-auto flex justify-center py-1">
+                        <table class="border-collapse font-extrabold text-2xl sm:text-3xl font-mono">
+                            ${showPV ? `
+                                <tr>
+                                    <td class="w-8"></td>
+                                    ${pvMeta.map(m => `
+                                        <td class="px-1 pb-2 text-center">
+                                            <span class="inline-block w-full px-1.5 py-0.5 rounded-md ${m.bg} text-white font-sans font-bold text-[10px] whitespace-nowrap shadow-2xs">
+                                                ${m.label}
+                                            </span>
+                                        </td>
+                                    `).join("")}
+                                    ${showExpand ? `<td class="w-48"></td>` : ""}
+                                </tr>
+                            ` : ""}
+
+                            <!-- Multiplicand (a) -->
+                            <tr>
+                                <td></td>
+                                ${renderDigitRow(aChars, showPV)}
+                                ${showExpand ? `<td></td>` : ""}
+                            </tr>
+
+                            <!-- Multiplier (b) -->
+                            <tr class="border-b-4 border-slate-900">
+                                <td class="pr-2 pb-1 text-slate-900 font-sans text-2xl">×</td>
+                                ${renderDigitRow(bChars, showPV)}
+                                ${showExpand ? `<td></td>` : ""}
+                            </tr>
+
+                            <!-- Partial Product 1 -->
+                            <tr>
+                                <td></td>
+                                ${renderDigitRow(p1Chars, false, false, step < 1)}
+                                ${showExpand ? `
+                                    <td class="pl-3 align-middle ${step < 1 ? 'opacity-15' : ''}">
+                                        <div class="flex items-center gap-1.5 font-sans">
+                                            <span class="text-sky-600 font-extrabold text-base tracking-tight whitespace-nowrap select-none">← - - -</span>
+                                            <span class="bg-purple-100/90 border border-purple-200 text-slate-900 font-bold text-xs px-2.5 py-1 rounded-md whitespace-nowrap">
+                                                ${a} × ${onesB} = ${p1}
+                                            </span>
+                                        </div>
+                                    </td>
+                                ` : ""}
+                            </tr>
+
+                            <!-- Partial Product 2 -->
+                            <tr class="border-b-4 border-slate-900">
+                                <td></td>
+                                ${renderDigitRow(p2Chars, false, true, step < 2)}
+                                ${showExpand ? `
+                                    <td class="pl-3 align-middle ${step < 2 ? 'opacity-15' : ''}">
+                                        <div class="flex items-center gap-1.5 font-sans">
+                                            <span class="text-sky-600 font-extrabold text-base tracking-tight whitespace-nowrap select-none">← - - -</span>
+                                            <span class="bg-purple-100/90 border border-purple-200 text-slate-900 font-bold text-xs px-2.5 py-1 rounded-md whitespace-nowrap">
+                                                ${a} × ${tensB * 10} = ${p2}
+                                            </span>
+                                        </div>
+                                    </td>
+                                ` : ""}
+                            </tr>
+
+                            <!-- Final Product Row -->
+                            <tr>
+                                <td class="pt-2"></td>
+                                <td colspan="${maxLen}" class="pt-2">
+                                    <div class="border-4 border-sky-200 rounded-md py-1 px-1 bg-white">
+                                        <table class="w-full border-collapse">
+                                            <tr>
+                                                ${renderDigitRow(totChars, showPV, false, step < 3)}
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </td>
+                                ${showExpand ? `
+                                    <td class="pl-3 pt-2 align-middle ${step < 3 ? 'opacity-15' : ''}">
+                                        <div class="flex items-center gap-1.5 font-sans">
+                                            <span class="text-sky-600 font-extrabold text-base tracking-tight whitespace-nowrap select-none">← - - -</span>
+                                            <span class="bg-purple-100/90 border border-purple-200 text-slate-900 font-bold text-xs px-2.5 py-1 rounded-md whitespace-nowrap">
+                                                ${p1} + ${p2} = ${total}
+                                            </span>
+                                        </div>
+                                    </td>
+                                ` : ""}
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Boot up on DOM ready
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
